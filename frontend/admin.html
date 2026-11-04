@@ -1,43 +1,363 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Usuários</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Hospital sab - Administração</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-bg: #fcecf2;
+            --pink-light: #fff7f9;
+            --pink: #f2c5d5;
+            --pink-medium: #e8a8be;
+            --pink-dark: #bd718e;
+            --wine: #92566e;
+            --cream: #fffaf4;
+            --border: #f0d4df;
+            --text: #805668;
+            --purple: #d9c8e9;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 20px;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text);
+            background-color: var(--pink-bg);
+            background-image: radial-gradient(#e9b7ca .8px, transparent .8px);
+            background-size: 19px 19px;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 35px;
+            background: var(--cream);
+            border: 2px solid white;
+            outline: 1px dashed var(--pink-medium);
+            outline-offset: -9px;
+            border-radius: 24px;
+            box-shadow: 0 8px 25px rgba(160, 95, 120, .10);
+            position: relative;
+        }
+
+        .container::before {
+            content: "୨୧";
+            position: absolute;
+            top: 17px;
+            right: 25px;
+            font-size: 42px;
+            color: var(--pink-dark);
+        }
+
+        /* VOLTAR */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--pink-dark);
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            color: var(--wine);
+            transform: translateX(-3px);
+        }
+
+        /* CABEÇALHO */
+
+        .page-heading {
+            text-align: center;
+            padding: 15px 10px 27px;
+            border-bottom: 1px dashed var(--pink-medium);
+            margin-bottom: 28px;
+        }
+
+        .heading-decoration {
+            color: var(--pink-dark);
+            font-size: 23px;
+            letter-spacing: 9px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            color: var(--wine);
+            font-size: 36px;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            color: #b18a9b;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 7px;
+            letter-spacing: .5px;
+        }
+
+        /* FORMULÁRIO */
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--wine);
+            margin-bottom: 18px;
+        }
+
+        .section-title::before {
+            content: "♡ ";
+            color: var(--pink-dark);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            color: var(--wine);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ebced9;
+            border-radius: 11px;
+            background: #fff7f9;
+            outline: none;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        input::placeholder {
+            color: #c9a7b5;
+            font-weight: 500;
+        }
+
+        input:focus,
+        select:focus {
+            background: white;
+            border-color: var(--pink-dark);
+            box-shadow: 0 0 0 3px rgba(232, 168, 190, .2);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* BOTÃO */
+
+        button {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            background: var(--pink-dark);
+            color: white;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #a85d79;
+            transition: .2s;
+        }
+
+        button:hover {
+            background: #a85d79;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        /* DIVISÓRIA */
+
+        hr {
+            margin: 35px 0;
+            border: none;
+            border-top: 1px dashed var(--pink-medium);
+        }
+
+        /* LISTA DE USUÁRIOS */
+
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .list-decoration {
+            color: var(--pink-dark);
+            font-size: 20px;
+        }
+
+        #listaUsuarios {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #listaUsuarios .card {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 17px 20px;
+            background: #fcebf1;
+            border: 1px solid white;
+            border-radius: 14px;
+            box-shadow: 0 3px 8px rgba(160, 95, 120, .08);
+            color: var(--text);
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        #listaUsuarios .card:hover {
+            transform: translateX(4px);
+            background: #f8e1eb;
+        }
+
+        #listaUsuarios .card::before {
+            content: "♡";
+            color: var(--pink-dark);
+            font-size: 21px;
+            margin-right: 8px;
+        }
+
+        #listaUsuarios .card b {
+            color: var(--wine);
+        }
+
+        #listaUsuarios:not(:has(.card)) {
+            padding: 22px;
+            background: #fff5f8;
+            border: 1px dashed var(--pink-medium);
+            border-radius: 13px;
+            text-align: center;
+            color: #b18a9b;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 25px 19px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .container::before {
+                font-size: 30px;
+                right: 17px;
+            }
+
+            .list-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <div class="container">
 
-        <a href="index.html"
-           style="text-decoration:none; color:#3498db;
-           font-size:14px; display:inline-block;
-           margin-bottom:12px;">
-            Voltar para o login
+        <a href="index.html" class="back-link">
+            ← Voltar para o login
         </a>
 
-        <h2>Cadastro de Usuários</h2>
+        <div class="page-heading">
+            <div class="heading-decoration">♡ ✧ ୨୧ ✧ ♡</div>
+            <h2>Cadastro de Usuários</h2>
+            <p class="subtitle">HOSPITAL Sab · PAINEL ADMINISTRATIVO</p>
+        </div>
+
+        <h3 class="section-title">Novo usuário</h3>
 
         <form id="FormUsuario">
-            <input type="text" id="usuario"
-                   placeholder="Nome de Usuário (Login)" required>
 
-            <input type="password" id="senha"
-                   placeholder="Senha" required>
+            <div class="form-group">
+                <label for="usuario">Nome de usuário</label>
+                <input type="text" id="usuario"
+                    placeholder="Digite o nome de usuário"
+                    autocomplete="off" required>
+            </div>
 
-            <select id="tipo" required>
-             <option value="">Selecione o setor</option>
-             <option value="atendimento">Atendimento</option>
-              <option value="triagem">Triagem</option>
-               <option value="medico">Médico</option>
-                                                   </select>
-            <button type="submit">Cadastrar Usuário</button>
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha"
+                    placeholder="Digite a senha"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Setor de atuação</label>
+                <select id="tipo" required>
+                    <option value="">Selecione o setor</option>
+                    <option value="atendimento">Atendimento</option>
+                    <option value="triagem">Triagem</option>
+                    <option value="medico">Médico</option>
+                </select>
+            </div>
+
+            <button type="submit">୨୧ Cadastrar usuário</button>
+
         </form>
 
-        <hr style="margin:30px 0; border:none;
-                   border-top:1px solid #ccc;">
+        <hr>
 
-        <h3>Lista de Usuários Cadastrados</h3>
+        <div class="list-heading">
+            <h3 class="section-title">Usuários cadastrados</h3>
+            <span class="list-decoration">♡ ୨୧ ♡</span>
+        </div>
+
         <div id="listaUsuarios"></div>
 
     </div>
@@ -132,8 +452,8 @@
                 });
         }
 
-        // Carregar lista ao abrir a página
         carregarUsuarios();
     </script>
+
 </body>
 </html>

@@ -1,44 +1,332 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
+
 <head>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Sab - Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-bg: #fcecf2;
+            --pink-light: #fff7f9;
+            --pink: #f2c5d5;
+            --pink-medium: #e8a8be;
+            --pink-dark: #bd718e;
+            --wine: #92566e;
+            --cream: #fffaf4;
+            --text: #805668;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 25px;
+
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--pink-bg);
+
+            background-image:
+                radial-gradient(#e9b7ca .8px, transparent .8px);
+            background-size: 19px 19px;
+        }
+
+        /* LOGO */
+
+        .logo-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .logo-area::before {
+            content: "୨୧";
+            position: absolute;
+            top: -17px;
+            right: -32px;
+            font-size: 37px;
+            color: var(--pink-dark);
+        }
+
+        .logo-area img {
+            width: 180px;
+            height: 125px;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 8px rgba(160, 95, 120, .12));
+        }
+
+        /* CARTÃO DE LOGIN */
+
+        .container {
+            width: 100%;
+            max-width: 410px;
+            padding: 38px 35px;
+
+            background: var(--cream);
+            border: 2px solid white;
+            outline: 1px dashed var(--pink-medium);
+            outline-offset: -9px;
+            border-radius: 25px;
+
+            box-shadow:
+                0 8px 25px rgba(160, 95, 120, .10);
+
+            text-align: center;
+            position: relative;
+        }
+
+        .container::before {
+            content: "♡";
+            position: absolute;
+            top: 15px;
+            left: 19px;
+            color: var(--pink-medium);
+            font-size: 23px;
+        }
+
+        .container::after {
+            content: "♡";
+            position: absolute;
+            bottom: 12px;
+            right: 19px;
+            color: var(--pink-medium);
+            font-size: 23px;
+        }
+
+        /* TÍTULO */
+
+        .decoration {
+            color: var(--pink-dark);
+            font-size: 21px;
+            letter-spacing: 7px;
+            margin-bottom: 9px;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--wine);
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #b18a9b;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        /* CAMPOS */
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--wine);
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+
+            border: 1px solid #ebced9;
+            border-radius: 11px;
+            background: #fff7f9;
+
+            outline: none;
+            color: var(--text);
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        input::placeholder {
+            color: #c9a7b5;
+            font-weight: 500;
+        }
+
+        input:focus {
+            background: white;
+            border-color: var(--pink-dark);
+            box-shadow: 0 0 0 3px rgba(232, 168, 190, .2);
+        }
+
+        /* BOTÃO */
+
+        button {
+            width: 100%;
+            margin-top: 9px;
+            padding: 15px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: var(--pink-dark);
+            color: white;
+
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            cursor: pointer;
+            box-shadow: 0 4px 0 #a85d79;
+            transition: .2s;
+        }
+
+        button:hover {
+            background: #a85d79;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        /* RODAPÉ */
+
+        .footer {
+            margin-top: 22px;
+            color: #b18a9b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .footer span {
+            color: var(--pink-dark);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 35px 24px;
+            }
+
+            .logo-area img {
+                width: 150px;
+                height: 110px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<img src="/img/logo do hospital.png" alt="">
+    <div class="logo-area">
+        <img src="img/hospitallogo.png" alt="Logo do Hospital">
+    </div>
 
-<div class="container">
-  <h2>Sistema Hospitalar</h2>
-  <input id="usuario" placeholder="Usuário">
-  <input id="senha" type="password" placeholder="Senha">
-  <button onclick="login()">Entrar</button>
-</div>
+    <div class="container">
 
-<script>
-function login() {
-  fetch("http://localhost:3000/login", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      usuario: usuario.value,
-      senha: senha.value
-    })
-  })
-  .then(r => r.json())
-  .then(data => {
-    if(data.tipo === "triagem") location.href = "triagem.html";
-    if(data.tipo === "medico") location.href = "medico.html";
-    if(data.tipo === "atendimento") location.href = "atendimento.html";
-  });
-}
+        <div class="decoration">♡ ✧ ୨୧ ✧ ♡</div>
 
-// atalho secreto: Ctrl + Alt + A redireciona para admin.html
-window.addEventListener("keydown", function(e) {
-  if (e.ctrlKey && e.altKey && e.key === "a" || e.key === "A") {
-    e.preventDefault();
-    window.location.href = "admin.html";
-  }
-});
-</script>
+        <h2>Sistema Hospitalar</h2>
+
+        <p class="subtitle">Hospital Sab · Acesso ao sistema</p>
+
+        <div class="input-group">
+            <label for="usuario">Usuário</label>
+            <input
+                id="usuario"
+                type="text"
+                placeholder="Digite seu usuário"
+                autocomplete="username">
+        </div>
+
+        <div class="input-group">
+            <label for="senha">Senha</label>
+            <input
+                id="senha"
+                type="password"
+                placeholder="Digite sua senha"
+                autocomplete="current-password">
+        </div>
+
+        <button onclick="login()">♡ Entrar no sistema</button>
+
+    </div>
+
+    <div class="footer">
+        FEITO COM <span>♡</span> · HOSPITAL PRO
+    </div>
+
+    <script>
+        function login() {
+            fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    usuario: document.getElementById("usuario").value,
+                    senha: document.getElementById("senha").value
+                })
+            })
+            .then(async r => {
+                const data = await r.json();
+
+                if (!r.ok) {
+                    throw new Error(data.error || data.erro || "Usuário ou senha incorretos.");
+                }
+
+                return data;
+            })
+            .then(data => {
+                if (data.tipo === "triagem") {
+                    location.href = "triagem.html";
+                } else if (data.tipo === "medico") {
+                    location.href = "medico.html";
+                } else if (data.tipo === "atendimento") {
+                    location.href = "atendimento.html";
+                } else {
+                    alert("Tipo de usuário não reconhecido.");
+                }
+            })
+            .catch(error => {
+                alert(error.message);
+            });
+        }
+
+        // Atalho de administração
+        window.addEventListener("keydown", function(e) {
+            if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") {
+                e.preventDefault();
+                window.location.href = "admin.html";
+            }
+        });
+    </script>
+
 </body>
 </html>

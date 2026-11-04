@@ -14,6 +14,18 @@
       "usuario": "atendimento",
       "senha": "123",
       "tipo": "atendimento"
+    },
+    {
+      "id": 1793803910580,
+      "usuario": "ubirata",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "id": 1793804283594,
+      "usuario": "Sabrina",
+      "senha": "123",
+      "tipo": "medico"
     }
   ],
   "pacientes": [
@@ -24,488 +36,6 @@
       "tipo": "Particular",
       "status": "triagem",
       "createdAt": "2026-04-22T11:35:28.699Z"
-    },
-    {
-      "id": 1776865888237,
-      "nome": "jesus",
-      "cpf": "0000000000000",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-04-22T13:51:28.237Z"
-    },
-    {
-      "id": 1776868888454,
-      "nome": "kinder ovo ",
-      "cpf": "6546468844",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-04-22T14:41:28.454Z"
-    },
-    {
-      "id": 1776871886695,
-      "nome": "enzo",
-      "cpf": "545343554",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-04-22T15:31:26.695Z"
-    },
-    {
-      "id": 1777895890000,
-      "nome": "teste08",
-      "cpf": "rgregregergerg",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-05-04T11:58:10.000Z"
-    },
-    {
-      "id": 1777895903949,
-      "nome": "teste08",
-      "cpf": "45345435434353",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-04T11:58:23.949Z"
-    },
-    {
-      "id": 1778767273416,
-      "nome": "yan",
-      "cpf": "53434449.9.449",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-14T14:01:13.416Z"
-    },
-    {
-      "id": 1778768219883,
-      "nome": "test50",
-      "cpf": "3253545235",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-14T14:16:59.883Z"
-    },
-    {
-      "id": 1778843781579,
-      "nome": "adriana",
-      "cpf": "45455435",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-15T11:16:21.579Z"
-    },
-    {
-      "id": 1785930591839,
-      "nome": "yan",
-      "cpf": "098.075.123-67",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-05T11:49:51.839Z"
-    },
-    {
-      "id": 1785930607326,
-      "nome": "yan",
-      "cpf": "098.075.123-67",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-05T11:50:07.326Z"
-    },
-    {
-      "id": 1785930661579,
-      "nome": "gggg",
-      "cpf": "55685785675678",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-05T11:51:01.579Z"
-    },
-    {
-      "id": 1785930713793,
-      "nome": "",
-      "cpf": "",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-05T11:51:53.793Z"
-    },
-    {
-      "id": 1786021807212,
-      "nome": "sabrina",
-      "cpf": "099.786.542-48",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-08-06T13:10:07.212Z"
-    },
-    {
-      "id": 1786022107277,
-      "nome": "lucas neto",
-      "cpf": "545.237.865-98",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-06T13:15:07.277Z"
-    },
-    {
-      "id": 1786022130156,
-      "nome": "lucas neto",
-      "cpf": "545.237.865-98",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-06T13:15:30.156Z"
-    },
-    {
-      "id": 1787316662804,
-      "nome": "louuus",
-      "cpf": "09865335789",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-08-21T12:51:02.804Z"
-    },
-    {
-      "id": 1792673714385,
-      "nome": "yan",
-      "cpf": "1351533544534",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-10-22T12:55:14.385Z"
-    },
-    {
-      "id": 1792673891126,
-      "nome": "louuus",
-      "cpf": "09865335789",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-10-22T12:58:11.126Z"
-    },
-    {
-      "id": 1792673950872,
-      "nome": "yan",
-      "cpf": "48923740999",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-10-22T12:59:10.872Z"
-    },
-    {
-      "id": 1792674082488,
-      "nome": "arlan rw",
-      "cpf": "09785432655",
-      "tipo": "Convenio",
-      "status": "triagem",
-      "createdAt": "2026-10-22T13:01:22.488Z"
-    }
-  ],
-  "triagens": [
-    {
-      "id": 1776170673545,
-      "nome": "test",
-      "sintomas": "teste",
-      "temp": "test",
-      "risco": "verde",
-      "alergia": "teste"
-    },
-    {
-      "id": 1776857490380,
-      "nome": "teste",
-      "sintomas": "",
-      "temp": "",
-      "risco": "vermelho",
-      "alergia": "",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776857571101,
-      "nome": "Emily",
-      "sintomas": "dor no olho",
-      "temp": "39",
-      "risco": "vermelho",
-      "alergia": "pipiro",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776865942693,
-      "nome": "jesus",
-      "sintomas": "dor no olho grego",
-      "temp": "40",
-      "risco": "vermelho",
-      "alergia": "mulher ",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776868937414,
-      "nome": "kinder ovo ",
-      "sintomas": "dor no olho grego ",
-      "temp": "44",
-      "risco": "vermelho",
-      "alergia": "mulher",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776871956701,
-      "nome": "ENZO",
-      "sintomas": "DOR NO OLHO GREGO",
-      "temp": "48",
-      "risco": "vermelho",
-      "alergia": "MULHER",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1777895934510,
-      "nome": "teste08",
-      "sintomas": "dor",
-      "temp": "50",
-      "risco": "vermelho",
-      "alergia": "mulhrter",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778595086172,
-      "nome": "testee444",
-      "sintomas": "teste",
-      "temp": "90",
-      "risco": "verde",
-      "alergia": "teste",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778595396331,
-      "nome": "teste",
-      "sintoma": "crise_ansiedade",
-      "temperatura": 39,
-      "alergia": "dorflex",
-      "risco": "vermelho",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778595502464,
-      "nome": "teste",
-      "sintoma": "dor_leve",
-      "temperatura": 37,
-      "alergia": "nao",
-      "risco": "amarelo",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778596152632,
-      "nome": "teste08",
-      "sintoma": "resfriado",
-      "temperatura": 40,
-      "alergia": "nao",
-      "observacao": "teste",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-12T14:29:12.632Z"
-    },
-    {
-      "id": 1778674614881,
-      "nome": "teste",
-      "sintoma": "avc",
-      "temperatura": 38,
-      "alergia": "nao",
-      "observacao": "awrwarwara",
-      "risco": "amarelo",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-13T12:16:54.881Z"
-    },
-    {
-      "id": 1778767334260,
-      "nome": "yan",
-      "sintoma": "hemorragia",
-      "temperatura": 37,
-      "alergia": "dipirona",
-      "observacao": "nenhuma ",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-14T14:02:14.260Z"
-    },
-    {
-      "id": 1778768250255,
-      "nome": "teste8",
-      "sintoma": "infarto",
-      "temperatura": 37,
-      "alergia": "nao ",
-      "observacao": "teste",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-14T14:17:30.255Z"
-    },
-    {
-      "id": 1778843835856,
-      "nome": "adriana ",
-      "sintoma": "hemorragia",
-      "temperatura": 37,
-      "alergia": "dipirona",
-      "observacao": "",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-15T11:17:15.856Z"
-    },
-    {
-      "id": 1780405589261,
-      "nome": "teste",
-      "sintoma": "dor_leve",
-      "temperatura": 39,
-      "alergia": "testger",
-      "observacao": "tewwetewst",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-06-02T13:06:29.261Z"
-    },
-    {
-      "id": 1786021715889,
-      "nome": "sabrina",
-      "sintoma": "vomito",
-      "temperatura": 28,
-      "alergia": "dipirona",
-      "observacao": "",
-      "risco": "amarelo",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:08:35.889Z"
-    },
-    {
-      "id": 1786021830870,
-      "nome": "sabrina",
-      "sintoma": "vomito",
-      "temperatura": 29,
-      "alergia": "dipirona",
-      "observacao": "",
-      "risco": "amarelo",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:10:30.870Z"
-    },
-    {
-      "id": 1786022062638,
-      "nome": "lucas neto",
-      "sintoma": "falta_ar_grave",
-      "temperatura": 28,
-      "alergia": "dipirona, bucopan",
-      "observacao": "alergia seria a buscopan",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:14:22.638Z"
-    },
-    {
-      "id": 1786022069965,
-      "nome": "lucas neto",
-      "sintoma": "falta_ar_grave",
-      "temperatura": 28,
-      "alergia": "dipirona, bucopan",
-      "observacao": "alergia seria a buscopan",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:14:29.965Z"
-    },
-    {
-      "id": 1786625866189,
-      "nome": "",
-      "sintoma": "",
-      "temperatura": 0,
-      "alergia": "",
-      "observacao": "",
-      "risco": "verde",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-13T12:57:46.189Z"
-    },
-    {
-      "id": 1786626341188,
-      "nome": "",
-      "sintoma": "",
-      "temperatura": 0,
-      "alergia": "",
-      "observacao": "",
-      "risco": "verde",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-13T13:05:41.188Z"
-    },
-    {
-      "id": 1786630207613,
-      "nome": "",
-      "sintoma": "",
-      "temperatura": 0,
-      "alergia": "",
-      "observacao": "",
-      "risco": "verde",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-13T14:10:07.613Z"
-    },
-    {
-      "id": 1786630914321,
-      "nome": "ds",
-      "sintoma": "",
-      "temperatura": 0,
-      "alergia": "",
-      "observacao": "",
-      "risco": "verde",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-13T14:21:54.321Z"
-    },
-    {
-      "id": 1786708895991,
-      "nome": "sabrina",
-      "sintoma": "resfriado",
-      "temperatura": -2,
-      "alergia": "dipirona",
-      "observacao": "",
-      "risco": "verde",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-14T12:01:35.991Z"
-    }
-  ],
-  "consultas": [
-    {
-      "id": 1776857474039,
-      "paciente": "",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-04-22T11:31:14.039Z"
-    },
-    {
-      "id": 1776857595380,
-      "paciente": "Emily",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-04-22T11:33:15.380Z"
-    },
-    {
-      "id": 1776865995021,
-      "paciente": "jesus",
-      "diagnostico": "curado",
-      "medicacao": "noboton",
-      "obs": "",
-      "createdAt": "2026-04-22T13:53:15.021Z"
-    },
-    {
-      "id": 1776869011320,
-      "paciente": "kinder ovo ",
-      "diagnostico": "teste",
-      "medicacao": "nubotom",
-      "obs": "flex ",
-      "createdAt": "2026-04-22T14:43:31.320Z"
-    },
-    {
-      "id": 1776872012556,
-      "paciente": "ENZO",
-      "diagnostico": "JA ERA ",
-      "medicacao": "NUBOTOM",
-      "obs": "",
-      "createdAt": "2026-04-22T15:33:32.556Z"
-    },
-    {
-      "id": 1778767388545,
-      "paciente": "yan",
-      "diagnostico": "test",
-      "medicacao": "test",
-      "obs": "teste",
-      "createdAt": "2026-05-14T14:03:08.545Z"
-    },
-    {
-      "id": 1778768285274,
-      "paciente": "teste8",
-      "diagnostico": "trste",
-      "medicacao": "tetetet",
-      "obs": "etetetete",
-      "createdAt": "2026-05-14T14:18:05.274Z"
-    },
-    {
-      "id": 1778769363544,
-      "paciente": "teste8",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-05-14T14:36:03.544Z"
     },
     {
       "id": 1780917834569,
@@ -594,9 +124,39 @@
       "medicacao": "Dramin",
       "obs": "",
       "createdAt": "2026-08-06T13:29:47.190Z"
+    },
+    {
+      "id": 1793803228938,
+      "paciente": "Emily",
+      "diagnostico": "dengue",
+      "medicacao": "Dramin",
+      "obs": "",
+      "createdAt": "2026-11-04T14:40:28.938Z"
+    },
+    {
+      "id": 1793803801941,
+      "nome": "samira germano",
+      "cpf": "78349948985",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-04T14:50:01.941Z"
     }
   ],
   "historicoChamadas": [
+    {
+      "id": 1793803816299,
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "paciente": "samira germano",
+      "createdAt": "2026-11-04T14:50:16.299Z"
+    },
+    {
+      "id": 1793198446817,
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "paciente": "Luis henrique barbosa lima",
+      "createdAt": "2026-10-28T14:40:46.817Z"
+    },
     {
       "id": 1792675184023,
       "localTipo": "GUICHÊ",
@@ -634,10 +194,12 @@
     }
   ],
   "chamadaAtual": {
-    "id": 1792675184023,
+    "id": 1793803816299,
     "localTipo": "GUICHÊ",
     "localNumero": "01",
-    "paciente": "yan",
-    "createdAt": "2026-10-22T13:19:44.023Z"
-  }
+    "paciente": "samira germano",
+    "createdAt": "2026-11-04T14:50:16.299Z"
+  },
+  "triagens": [],
+  "consultas": []
 }

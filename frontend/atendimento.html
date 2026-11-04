@@ -7,7 +7,173 @@
 
     <title>Atendimento Hospitalar</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            font-family: 'DM Sans', sans-serif;
+            background-color: #fff5f7;
+            background-image:
+                radial-gradient(#eecbd5 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: #79505e;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 42px 38px;
+            background: #fffdfb;
+            border: 2px solid #f1d6df;
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(169, 105, 128, 0.13);
+            position: relative;
+            text-align: center;
+        }
+
+        .container::before {
+            content: "୨୧";
+            display: block;
+            color: #c77e98;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .container::after {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed #e8c2ce;
+            border-radius: 17px;
+            pointer-events: none;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #a65372;
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #b18b98;
+            margin-bottom: 28px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #ead1d9;
+            border-radius: 13px;
+            background: #fff8fa;
+            color: #79505e;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #bd9ca7;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #c77e98;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(199, 126, 152, 0.12);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            font-size: 12px;
+            color: #a47787;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            border: none;
+            background: #f5dce5;
+            color: #995a72;
+            padding: 9px 13px;
+            border-radius: 9px;
+            margin-right: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button {
+            margin-top: 7px;
+            padding: 15px;
+            border: none;
+            border-radius: 13px;
+            background: #c77e98;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 5px 12px rgba(180, 105, 132, 0.18);
+        }
+
+        button:hover {
+            background: #ad617e;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(180, 105, 132, 0.23);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #mensagem {
+            min-height: 20px;
+            margin-top: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #a65372;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 35px 23px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -15,6 +181,7 @@
     <div class="container">
 
         <h2>Atendimento</h2>
+        <p class="subtitle">Cadastro e encaminhamento de pacientes ♡</p>
 
         <form id="formAtendimento">
 
@@ -44,7 +211,7 @@
                 accept="image/*"
             >
 
-            <button type="submit">Cadastrar</button>
+            <button type="submit">Cadastrar paciente ♡</button>
 
         </form>
 
@@ -88,7 +255,7 @@
                 if (!resposta.ok) {
                     throw new Error(
                         dados.erro || dados.error || "Erro ao cadastrar paciente."
-                    );S
+                    );
                 }
 
                 mensagem.textContent =

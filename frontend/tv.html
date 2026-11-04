@@ -11,216 +11,336 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+       
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap');
 
-        body {
-            background-color: #e9c1e6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow: hidden;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        .tv-container {
-            display: flex;
-            width: 95vw;
-            height: 90vh;
-            gap: 18px;
-        }
+:root {
+    --pink-bg: #fceaf1;
+    --pink-light: #fff6f8;
+    --pink: #f3c4d5;
+    --pink-medium: #e8a7bd;
+    --pink-dark: #bd718e;
+    --wine: #92566e;
+    --cream: #fffaf5;
+    --purple: #d9c9e5;
+}
 
-        .left-panel {
-            display: flex;
-            flex-direction: column;
-            width: 35%;
-            gap: 18px;
-            min-width: 0;
-        }
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Nunito', sans-serif;
 
-        .right-panel {
-            display: flex;
-            flex-direction: column;
-            width: 65%;
-            gap: 18px;
-            min-width: 0;
-        }
+    background-color: var(--pink-bg);
+    background-image:
+        linear-gradient(45deg, rgba(232,167,189,.10) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(232,167,189,.10) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(232,167,189,.10) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(232,167,189,.10) 75%);
+    background-size: 35px 35px;
+    background-position: 0 0, 0 17.5px, 17.5px -17.5px, -17.5px 0;
+}
 
-        .box {
-            background-color: rgb(214, 133, 206);
-            border: 6px solid rgb(227, 92, 194);
-            border-radius: 15px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-            min-width: 0;
-        }
+.tv-container {
+    width: 95vw;
+    height: 90vh;
+    display: flex;
+    gap: 20px;
+}
 
-        .box-title {
-            color: aliceblue;
-            font-size: 2.2vw;
-            font-weight: bold;
-            text-transform: uppercase;
-            text-shadow: 1px 1px 2px black;
-            margin-bottom: 12px;
-        }
+.left-panel,
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
 
-        .local-box {
-            flex: 1;
-        }
+.left-panel {
+    width: 35%;
+}
 
-        .local-number {
-            color: #fff0f8;
-            font-size: 9vw;
-            font-weight: bold;
-            line-height: 1;
-            overflow-wrap: anywhere;
-        }
+.right-panel {
+    width: 65%;
+}
 
-        .local-type {
-            color: #fff0f8;
-            font-size: 1.8vw;
-            font-weight: bold;
-            margin-top: 6px;
-        }
+/* CAIXAS */
 
-        .history-box {
-            flex: 1;
-            justify-content: flex-start;
-            align-items: center;
-            overflow: hidden;
-        }
+.box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    overflow: hidden;
+    padding: 22px;
 
-        .history-box .box-title {
-            font-size: 1.8vw;
-            align-self: center;
-        }
+    background: var(--cream);
+    border: 2px solid white;
+    border-radius: 24px;
 
-        #history-list {
-            list-style: none;
-            width: 100%;
-            color: white;
-            font-size: 1.3vw;
-            font-weight: bold;
-            text-align: left;
-            overflow-wrap: anywhere;
-        }
+    outline: 1px dashed var(--pink-medium);
+    outline-offset: -8px;
 
-        #history-list li {
-            margin-bottom: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-            padding-bottom: 5px;
-        }
+    box-shadow: 0 5px 15px rgba(166, 100, 125, .10);
+}
 
-        .patient-box {
-            flex: 3;
-            overflow: hidden;
-        }
+/* LAÇOS DECORATIVOS */
 
-        .patient-name {
-            color: #fff0f8;
-            font-size: 6.5vw;
-            font-weight: bold;
-            line-height: 1.2;
-            overflow-wrap: anywhere;
-        }
+.box::before {
+    content: "୨୧";
+    position: absolute;
+    top: 9px;
+    right: 16px;
+    font-size: 34px;
+    color: var(--pink-dark);
+    z-index: 3;
+}
 
-        .logo-box {
-            flex: 1;
-        }
+.box::after {
+    content: "♡";
+    position: absolute;
+    bottom: 10px;
+    left: 16px;
+    font-size: 23px;
+    color: var(--pink-medium);
+}
 
-        .logo-text {
-            color: white;
-            font-size: 2vw;
-            font-weight: bold;
-            text-transform: uppercase;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
+/* TÍTULOS */
 
-        .logo-text img {
-            max-width: 150px;
-            max-height: 90px;
-            object-fit: contain;
-        }
+.box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1vw;
+    font-weight: 700;
+    color: var(--wine);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 2;
+}
 
-        @keyframes flash {
-            0%, 100% {
-                opacity: 1;
-            }
+/* GUICHÊ */
 
-            50% {
-                opacity: 0.3;
-            }
-        }
+.local-box {
+    flex: 1;
+    background: linear-gradient(145deg, #f9dce7, #f4c6d8);
+}
 
-        .flash {
-            animation: flash 0.5s ease 3;
-        }
+.local-box .box-title {
+    background: rgba(255,255,255,.55);
+    padding: 10px 28px;
+    border-radius: 30px;
+    border: 1px solid white;
+}
 
-        @media (max-width: 700px) {
-            .tv-container {
-                width: 96vw;
-                height: 94vh;
-                gap: 8px;
-            }
+.local-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 9vw;
+    line-height: 1;
+    color: #a85f7b;
+    text-shadow: 2px 3px 0 white;
+    overflow-wrap: anywhere;
+    position: relative;
+    z-index: 2;
+}
 
-            .left-panel {
-                width: 40%;
-                gap: 8px;
-            }
+/* HISTÓRICO */
 
-            .right-panel {
-                width: 60%;
-                gap: 8px;
-            }
+.history-box {
+    flex: 1;
+    justify-content: flex-start;
+    background: #fff9fa;
+}
 
-            .box {
-                padding: 8px;
-                border-width: 3px;
-                border-radius: 8px;
-            }
+.history-box .box-title {
+    font-size: 1.7vw;
+    background: #f8e2eb;
+    padding: 11px 15px;
+    border-radius: 30px;
+    width: 100%;
+    border: 1px solid white;
+}
 
-            .box-title,
-            .history-box .box-title {
-                font-size: 3vw;
-            }
+#history-list {
+    list-style: none;
+    width: 100%;
+    color: var(--wine);
+    font-size: 1.2vw;
+    font-weight: 800;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
 
-            .local-number {
-                font-size: 12vw;
-            }
+#history-list li {
+    padding: 12px 13px;
+    margin-bottom: 10px;
+    background: #fcebf1;
+    border: 1px solid white;
+    border-radius: 13px;
+    box-shadow: 0 2px 5px rgba(160, 90, 120, .08);
+}
 
-            .local-type {
-                font-size: 3vw;
-            }
+#history-list li::before {
+    content: "♡  ";
+    color: var(--pink-dark);
+}
 
-            .patient-name {
-                font-size: 7vw;
-            }
+/* PACIENTE */
 
-            #history-list {
-                font-size: 2.5vw;
-            }
+.patient-box {
+    flex: 3;
+    background: #f9dce7;
+    border: 2px solid white;
+}
 
-            .logo-text {
-                font-size: 3vw;
-            }
+.patient-box .box-title {
+    background: #fff8fa;
+    padding: 13px 35px;
+    border: 1px solid white;
+    border-radius: 40px;
+    color: var(--pink-dark);
+}
 
-            .logo-text img {
-                max-width: 90px;
-                max-height: 50px;
-            }
-        }
+.patient-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 6.5vw;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #a45f7a;
+    text-shadow: 2px 3px 0 white;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* LOGO */
+
+.logo-box {
+    flex: 1;
+    background: #fff9f5;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 2vw;
+    font-weight: 700;
+    color: var(--wine);
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-text img {
+    max-width: 150px;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes flash {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.015);
+        box-shadow: 0 0 22px rgba(216, 144, 174, .4);
+    }
+}
+
+.flash {
+    animation: flash .5s ease 3;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .tv-container {
+        width: 96vw;
+        height: 94vh;
+        gap: 9px;
+    }
+
+    .left-panel,
+    .right-panel {
+        gap: 9px;
+    }
+
+    .left-panel {
+        width: 40%;
+    }
+
+    .right-panel {
+        width: 60%;
+    }
+
+    .box {
+        padding: 10px;
+        border-radius: 15px;
+    }
+
+    .box-title,
+    .history-box .box-title {
+        font-size: 3vw;
+        margin-bottom: 10px;
+    }
+
+    .local-number {
+        font-size: 12vw;
+    }
+
+    .patient-name {
+        font-size: 7vw;
+    }
+
+    .patient-box .box-title {
+        padding: 7px 14px;
+    }
+
+    #history-list {
+        font-size: 2.5vw;
+    }
+
+    #history-list li {
+        padding: 7px;
+        margin-bottom: 6px;
+    }
+
+    .logo-text {
+        font-size: 3vw;
+    }
+
+    .logo-text img {
+        max-width: 90px;
+        max-height: 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flash {
+        animation: none;
+    }
+}
+
     </style>
 </head>
 
@@ -254,7 +374,7 @@
             <div class="box logo-box">
                 <div class="logo-text">
                     <img
-                        src="img/logo do hospital.png"
+                        src="img/hospitallogo.png"
                         alt="Logo do Sistema Hospitalar">
 
                     <span>Sistema Hospitalar</span>
@@ -343,4 +463,4 @@
     </script>
 
 </body>
-</html>
+</html> 
