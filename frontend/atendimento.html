@@ -1,19 +1,37 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Atendimento Hospitalar</title>
+    <title>Hospital Sabri - Atendimento</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        :root {
+            --pink-bg: #f8dce8;
+            --pink-light: #fff4f8;
+            --pink: #f4b5ce;
+            --pink-medium: #e88caf;
+            --pink-dark: #d45f91;
+
+            --wine: #91435f;
+            --text: #795064;
+
+            --white: #ffffff;
+            --cream: #fffafc;
+            --border: #edc3d4;
+            --gold: #d5af78;
         }
 
         body {
@@ -21,255 +39,716 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 25px;
+
+            padding: 55px 20px;
+
             font-family: 'DM Sans', sans-serif;
-            background-color: #fff5f7;
+            color: var(--text);
+
+            background-color: var(--pink-bg);
+
             background-image:
-                radial-gradient(#eecbd5 1px, transparent 1px);
-            background-size: 22px 22px;
-            color: #79505e;
+                radial-gradient(#ffffff 1.5px, transparent 1.5px),
+                radial-gradient(#e8a9c0 1px, transparent 1px);
+
+            background-size: 32px 32px, 55px 55px;
+            background-position: 0 0, 15px 20px;
+
+            overflow-x: hidden;
+            position: relative;
         }
+
+        /* BRILHOS FLUTUANTES */
+
+        .sparkle {
+            position: fixed;
+            color: white;
+            pointer-events: none;
+            z-index: 0;
+            animation: sparkleFloat 5s ease-in-out infinite;
+        }
+
+        .sparkle:nth-child(1) {
+            top: 12%;
+            left: 10%;
+            font-size: 25px;
+        }
+
+        .sparkle:nth-child(2) {
+            top: 75%;
+            left: 8%;
+            font-size: 18px;
+            animation-delay: 1s;
+        }
+
+        .sparkle:nth-child(3) {
+            top: 20%;
+            right: 12%;
+            font-size: 28px;
+            animation-delay: 2s;
+        }
+
+        .sparkle:nth-child(4) {
+            top: 80%;
+            right: 10%;
+            font-size: 22px;
+            animation-delay: 3s;
+        }
+
+        .sparkle:nth-child(5) {
+            top: 48%;
+            left: 4%;
+            font-size: 15px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(.8);
+                opacity: .45;
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(25deg) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* DECORAÇÃO SUPERIOR */
+
+        .top-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 9px;
+
+            background: linear-gradient(
+                90deg,
+                #d45f91,
+                #f5b8d0,
+                #fff,
+                #e88caf,
+                #d45f91
+            );
+
+            background-size: 200% 100%;
+            animation: gradientMove 5s linear infinite;
+
+            z-index: 10;
+        }
+
+        @keyframes gradientMove {
+            to {
+                background-position: 200% 0;
+            }
+        }
+
+        /* CARD PRINCIPAL */
 
         .container {
             width: 100%;
-            max-width: 480px;
-            padding: 42px 38px;
-            background: #fffdfb;
-            border: 2px solid #f1d6df;
-            border-radius: 25px;
-            box-shadow: 0 12px 35px rgba(169, 105, 128, 0.13);
+            max-width: 510px;
+
+            padding: 43px 40px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #fffafd,
+                    #fff0f5,
+                    #fffafd
+                );
+
+            border: 3px solid white;
+            outline: 2px dashed var(--pink-medium);
+            outline-offset: -11px;
+
+            border-radius: 27px;
+
+            box-shadow:
+                0 15px 40px rgba(164, 76, 111, .17),
+                0 0 0 8px rgba(255,255,255,.35),
+                0 0 35px rgba(225, 139, 175, .2);
+
             position: relative;
+            z-index: 2;
+
             text-align: center;
+
+            animation: cardAppear .8s cubic-bezier(.2,.8,.2,1);
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .container::before {
-            content: "୨୧";
+            content: "✧ ୨୧ ✧";
             display: block;
-            color: #c77e98;
-            font-size: 34px;
-            margin-bottom: 8px;
+
+            color: var(--pink-dark);
+            font-size: 20px;
+            letter-spacing: 8px;
+
+            margin-bottom: 12px;
         }
 
         .container::after {
-            content: "";
-            position: absolute;
-            inset: 10px;
-            border: 1px dashed #e8c2ce;
-            border-radius: 17px;
-            pointer-events: none;
+            content: "♡  ✧  ♡  ✧  ♡";
+
+            display: block;
+
+            color: var(--pink-medium);
+            font-size: 16px;
+            letter-spacing: 7px;
+
+            margin-top: 25px;
+        }
+
+        /* CABEÇALHO */
+
+        .brand {
+            display: inline-block;
+
+            padding: 7px 17px;
+            margin-bottom: 19px;
+
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+
+            color: var(--pink-dark);
+
+            font-family: 'Quicksand', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+
+            box-shadow: 0 3px 10px rgba(200, 110, 145, .1);
+        }
+
+        .main-icon {
+            width: 78px;
+            height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 17px;
+
+            background: linear-gradient(145deg, #ffe5ef, #f6c1d5);
+
+            border: 3px solid white;
+            border-radius: 25px;
+
+            box-shadow:
+                0 6px 15px rgba(201, 103, 143, .18),
+                inset 0 0 0 1px #edacc4;
+
+            font-size: 35px;
+
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-7px) rotate(3deg);
+            }
         }
 
         h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            color: #a65372;
+
+            color: var(--wine);
+            font-size: 38px;
+            font-weight: 700;
+
             margin-bottom: 9px;
-            font-weight: 600;
+
+            text-shadow: 2px 2px 0 #f7d5e2;
         }
 
         .subtitle {
-            font-size: 13px;
-            color: #b18b98;
-            margin-bottom: 28px;
+            color: #a16d83;
+
+            font-family: 'Quicksand', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+
+            line-height: 1.8;
+            letter-spacing: .7px;
+
+            margin-bottom: 23px;
         }
+
+        .welcome {
+            display: inline-block;
+
+            padding: 10px 19px;
+            margin-bottom: 28px;
+
+            background: #fff;
+            border: 1px dashed var(--pink-medium);
+            border-radius: 20px;
+
+            color: var(--pink-dark);
+
+            font-family: 'Quicksand', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+
+            box-shadow: 0 4px 12px rgba(200, 110, 145, .09);
+        }
+
+        /* FORMULÁRIO */
 
         form {
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            position: relative;
-            z-index: 1;
+            gap: 17px;
+
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            padding-left: 4px;
+
+            color: var(--wine);
+
+            font-family: 'Quicksand', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         input,
         select {
             width: 100%;
-            padding: 15px 16px;
-            border: 1px solid #ead1d9;
+
+            padding: 16px 17px;
+
+            border: 1.5px solid #ebc0d1;
             border-radius: 13px;
-            background: #fff8fa;
-            color: #79505e;
+
+            background: #fff7fa;
+
+            color: var(--text);
+
             font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: 600;
+
             outline: none;
-            transition: 0.25s;
+
+            transition: .3s;
         }
 
         input::placeholder {
-            color: #bd9ca7;
+            color: #c69aab;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: var(--pink-dark);
+            background: white;
         }
 
         input:focus,
         select:focus {
-            border-color: #c77e98;
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(199, 126, 152, 0.12);
+            background: white;
+
+            border-color: var(--pink-dark);
+
+            box-shadow:
+                0 0 0 4px rgba(212, 95, 145, .12),
+                0 5px 15px rgba(212, 95, 145, .08);
+
+            transform: translateY(-2px);
         }
 
         select {
             cursor: pointer;
         }
 
+        /* ARQUIVO */
+
         input[type="file"] {
             padding: 12px;
-            font-size: 12px;
-            color: #a47787;
+
+            background: #fff1f6;
+
+            border: 1.5px dashed var(--pink-medium);
+
+            color: var(--wine);
+            font-size: 11px;
+
             cursor: pointer;
         }
 
         input[type="file"]::file-selector-button {
-            border: none;
-            background: #f5dce5;
-            color: #995a72;
-            padding: 9px 13px;
-            border-radius: 9px;
+            padding: 10px 14px;
+
             margin-right: 10px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: var(--pink-dark);
+            color: white;
+
             font-family: 'DM Sans', sans-serif;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 700;
+
             cursor: pointer;
+            transition: .2s;
         }
 
+        input[type="file"]::file-selector-button:hover {
+            background: var(--wine);
+        }
+
+        /* BOTÃO */
+
         button {
+            width: 100%;
+
             margin-top: 7px;
-            padding: 15px;
-            border: none;
-            border-radius: 13px;
-            background: #c77e98;
+            padding: 16px;
+
+            border: 2px solid #c95786;
+            border-radius: 14px;
+
+            background: linear-gradient(
+                135deg,
+                #e88caf,
+                #d45f91
+            );
+
             color: white;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 15px;
+
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
             font-weight: 700;
+
+            letter-spacing: 1px;
+
             cursor: pointer;
-            transition: 0.25s;
-            box-shadow: 0 5px 12px rgba(180, 105, 132, 0.18);
+
+            box-shadow:
+                0 5px 0 #ae4b76,
+                0 9px 18px rgba(195, 83, 131, .16);
+
+            transition: .25s;
         }
 
         button:hover {
-            background: #ad617e;
-            transform: translateY(-2px);
-            box-shadow: 0 7px 15px rgba(180, 105, 132, 0.23);
+            transform: translateY(-4px);
+
+            background: linear-gradient(
+                135deg,
+                #d45f91,
+                #a94b75
+            );
+
+            box-shadow:
+                0 8px 0 #873d60,
+                0 12px 22px rgba(195, 83, 131, .22);
         }
 
         button:active {
-            transform: scale(0.98);
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #873d60;
         }
+
+        /* MENSAGEM */
 
         #mensagem {
             min-height: 20px;
+
             margin-top: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #a65372;
-            position: relative;
-            z-index: 1;
+
+            color: var(--wine);
+
+            font-size: 12px;
+            font-weight: 700;
+
+            line-height: 1.6;
         }
 
+        /* RODAPÉ */
+
+        .footer {
+            margin-top: 25px;
+            padding-top: 20px;
+
+            border-top: 1px dashed var(--pink-medium);
+
+            color: #a16d83;
+
+            font-family: 'Quicksand', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+
+            line-height: 1.9;
+        }
+
+        .footer span {
+            color: var(--pink-dark);
+        }
+
+        /* SELEÇÃO */
+
+        ::selection {
+            background: var(--pink-medium);
+            color: white;
+        }
+
+        /* RESPONSIVIDADE */
+
         @media (max-width: 500px) {
+
+            body {
+                padding: 40px 14px;
+            }
+
             .container {
-                padding: 35px 23px;
+                padding: 36px 23px;
             }
 
             h2 {
-                font-size: 28px;
+                font-size: 31px;
+            }
+
+            .main-icon {
+                width: 68px;
+                height: 68px;
+                font-size: 30px;
+            }
+
+            .sparkle {
+                display: none;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
+    <div class="top-decoration"></div>
+
+    <div class="sparkle">✧</div>
+    <div class="sparkle">♡</div>
+    <div class="sparkle">✦</div>
+    <div class="sparkle">✧</div>
+    <div class="sparkle">♡</div>
+
     <div class="container">
 
+        <div class="brand">
+            H O S P I T A L &nbsp; S A B R I
+        </div>
+
+        <div class="main-icon">
+            🩷
+        </div>
+
         <h2>Atendimento</h2>
-        <p class="subtitle">Cadastro e encaminhamento de pacientes ♡</p>
+
+        <p class="subtitle">
+            Cadastro e encaminhamento de pacientes
+            <br>
+            Um cuidado especial começa aqui ♡
+        </p>
+
+        <div class="welcome">
+            ✧ Bem-vindo(a) ao nosso espaço de cuidado! ✧
+        </div>
 
         <form id="formAtendimento">
 
-            <input
-                type="text"
-                id="nome"
-                placeholder="Nome completo"
-                required
-            >
+            <div class="form-group">
 
-            <input
-                type="text"
-                id="cpf"
-                placeholder="CPF"
-                required
-            >
+                <label for="nome">♡ Nome completo</label>
 
-            <select id="tipo" required>
-                <option value="">Selecione o tipo de atendimento</option>
-                <option value="Convenio">Convênio</option>
-                <option value="Particular">Particular</option>
-            </select>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite o nome completo"
+                    required
+                >
 
-            <input
-                type="file"
-                id="foto"
-                accept="image/*"
-            >
+            </div>
 
-            <button type="submit">Cadastrar paciente ♡</button>
+            <div class="form-group">
+
+                <label for="cpf">♡ CPF</label>
+
+                <input
+                    type="text"
+                    id="cpf"
+                    placeholder="Digite o CPF"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="tipo">♡ Tipo de atendimento</label>
+
+                <select id="tipo" required>
+
+                    <option value="">Selecione uma opção</option>
+
+                    <option value="Convenio">Convênio</option>
+
+                    <option value="Particular">Particular</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="foto">♡ Foto do paciente (opcional)</label>
+
+                <input
+                    type="file"
+                    id="foto"
+                    accept="image/*"
+                >
+
+            </div>
+
+            <button type="submit">
+                ✧ CADASTRAR PACIENTE ♡
+            </button>
 
         </form>
 
         <p id="mensagem"></p>
 
+        <div class="footer">
+
+            <span>♡ Hospital Sabri ♡</span>
+
+            <br>
+
+            Cuidando de você com carinho!
+
+            <br>
+
+            ✧ Made with love ✧
+
+        </div>
+
     </div>
 
     <script>
+
         const form = document.getElementById("formAtendimento");
+
         const mensagem = document.getElementById("mensagem");
 
         form.addEventListener("submit", async function(event) {
+
             event.preventDefault();
 
             const nome = document.getElementById("nome").value.trim();
+
             const cpf = document.getElementById("cpf").value.trim();
+
             const tipo = document.getElementById("tipo").value;
 
             if (!nome || !cpf || !tipo) {
+
                 mensagem.textContent = "Preencha todos os campos obrigatórios.";
+
                 return;
+
             }
 
             try {
-                mensagem.textContent = "Cadastrando paciente...";
+
+                mensagem.textContent = "Cadastrando paciente... ♡";
 
                 const resposta = await fetch("/atendimento", {
+
                     method: "POST",
+
                     headers: {
                         "Content-Type": "application/json"
                     },
+
                     body: JSON.stringify({
+
                         nome: nome,
+
                         cpf: cpf,
+
                         tipo: tipo
+
                     })
+
                 });
 
                 const dados = await resposta.json();
 
                 if (!resposta.ok) {
+
                     throw new Error(
                         dados.erro || dados.error || "Erro ao cadastrar paciente."
                     );
+
                 }
 
                 mensagem.textContent =
-                    dados.mensagem || "Paciente enviado para triagem!";
+                    dados.mensagem || "Paciente enviado para triagem! ♡";
 
                 form.reset();
 
             } catch (erro) {
+
                 console.error("Erro no atendimento:", erro);
 
                 mensagem.textContent =
                     "Não foi possível cadastrar. Verifique se o servidor está funcionando.";
+
             }
+
         });
+
     </script>
 
 </body>

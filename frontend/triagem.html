@@ -6,57 +6,210 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Triagem Hospitalar</title>
+    <title>Hospital Sabri - Triagem Hospitalar</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 
     <style>
+        :root {
+            --rosa: #d989a8;
+            --rosa-claro: #fff1f6;
+            --rosa-medio: #f3d5e1;
+            --rosa-escuro: #b96888;
+            --vinho: #92536e;
+            --creme: #fffaf7;
+            --texto: #80596a;
+            --borda: #efd1dd;
+
+            --vermelho: #b83e54;
+            --vermelho-claro: #f9dfe3;
+
+            --amarelo: #a77b28;
+            --amarelo-claro: #fff1cc;
+
+            --verde: #477a57;
+            --verde-claro: #e4f1e5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding-bottom: 35px;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--texto);
+
+            background:
+                radial-gradient(circle at 10% 10%, #fff 0, transparent 25%),
+                radial-gradient(circle at 90% 85%, #eadcf0 0, transparent 30%),
+                radial-gradient(#e9b7ca 0.8px, transparent 0.8px),
+                #fbedf3;
+
+            background-size: auto, auto, 19px 19px, auto;
+            background-attachment: fixed;
+        }
+
+        /* DECORAÇÃO SUPERIOR */
+
+        body::before {
+            content: "♡  ✧  ୨୧  ✧  ♡";
+            display: block;
+            padding: 13px;
+            text-align: center;
+
+            color: white;
+            background: repeating-linear-gradient(
+                90deg,
+                #e8a8c1 0px,
+                #e8a8c1 35px,
+                #fff1f6 35px,
+                #fff1f6 70px
+            );
+
+            border-bottom: 4px solid #d58ba2;
+            font-size: 19px;
+            letter-spacing: 9px;
+        }
+
+        /* CABEÇALHO */
+
         .cabecalho-triagem {
             width: min(92%, 1000px);
-            margin: 24px auto 18px;
-            padding: 18px 22px;
+            margin: 25px auto 20px;
+            padding: 25px;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
             flex-wrap: wrap;
-            background: #fffaf1;
-            border: 1px solid #ead5d4;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(101, 70, 63, 0.10);
+
+            background: var(--creme);
+            border: 2px solid white;
+            outline: 1px dashed var(--rosa);
+            outline-offset: -8px;
+            border-radius: 22px;
+
+            box-shadow: 0 10px 28px rgba(157, 62, 91, 0.10);
+
+            position: relative;
+            overflow: hidden;
+            animation: aparecer .6s ease;
+        }
+
+        .cabecalho-triagem::before {
+            content: "୨୧";
+            position: absolute;
+            right: 190px;
+            top: -13px;
+
+            font-size: 65px;
+            color: var(--rosa);
+            opacity: .15;
+            transform: rotate(15deg);
+        }
+
+        .cabecalho-triagem::after {
+            content: "♡  ✧  ♡";
+            position: absolute;
+            bottom: 9px;
+            right: 22px;
+
+            color: var(--rosa);
+            letter-spacing: 6px;
+            opacity: .65;
         }
 
         .cabecalho-triagem h2 {
             margin: 0;
-            font-family: Georgia, "Times New Roman", serif;
-            color: #65463f;
+
+            color: var(--vinho);
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+        }
+
+        .identificacao-hospital {
+            margin: 9px 0 0;
+
+            color: var(--rosa-escuro);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        /* BOTÕES */
+
+        button {
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: .2s;
         }
 
         .btn-abrir-tv {
-            padding: 11px 18px;
-            background: #d99aaa;
+            padding: 12px 20px;
+
+            background: linear-gradient(135deg, #d98eaa, #bd6f91);
             color: white;
-            border: 1px solid #e8b9c8;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
+
+            border: 1px solid white;
+            border-radius: 12px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            box-shadow: 0 4px 0 #a85d7b;
+            position: relative;
+            z-index: 1;
         }
 
         .btn-abrir-tv:hover {
-            background: #a85d75;
+            background: #bd6f91;
+            transform: translateY(-2px);
         }
+
+        /* FILA DE PACIENTES */
 
         .pacientes-fila {
             width: min(92%, 1000px);
             margin: 0 auto 25px;
-            padding: 20px;
-            background: #fffaf1;
-            border: 1px solid #ead5d4;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(101, 70, 63, 0.10);
+            padding: 25px;
+
+            background: var(--creme);
+            border: 2px solid white;
+            outline: 1px dashed var(--rosa);
+            outline-offset: -8px;
+            border-radius: 22px;
+
+            box-shadow: 0 10px 28px rgba(157, 62, 91, 0.10);
+
+            position: relative;
+            animation: aparecer .7s ease;
+        }
+
+        .pacientes-fila::before {
+            content: "♡";
+            position: absolute;
+            top: 12px;
+            right: 22px;
+
+            font-size: 28px;
+            color: var(--rosa);
         }
 
         .pacientes-fila h3 {
             margin-top: 0;
+            padding-bottom: 14px;
+
+            color: var(--vinho);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+
+            border-bottom: 1px dashed var(--rosa);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -65,9 +218,26 @@
         }
 
         .pacientes-fila h3 span {
-            font-size: 13px;
-            font-weight: normal;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: #a47b8c;
         }
+
+        #fila-pacientes > p {
+            padding: 17px;
+            text-align: center;
+
+            color: var(--vinho);
+            background: var(--rosa-claro);
+            border: 1px dashed var(--rosa);
+            border-radius: 12px;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ITENS DA FILA */
 
         .fila-item {
             display: flex;
@@ -75,44 +245,193 @@
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
-            padding: 14px;
-            background: #fffdf9;
-            border: 1px solid #ead5d4;
-            border-radius: 12px;
+
+            margin-bottom: 12px;
+            padding: 17px;
+
+            background: #fff2f6;
+            border: 1px solid var(--borda);
+            border-left: 5px solid var(--rosa);
+
+            border-radius: 14px;
+            transition: .2s;
+        }
+
+        .fila-item:nth-child(even) {
+            background: #f8f0f7;
+            border-left-color: #b58eaf;
+        }
+
+        .fila-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 14px rgba(157, 62, 91, .10);
         }
 
         .fila-item strong {
-            color: #65463f;
+            color: var(--vinho);
+            font-size: 15px;
         }
 
         .fila-item small {
-            color: #8b716c;
+            display: inline-block;
+            margin-top: 5px;
+            color: #947684;
+            font-size: 12px;
         }
 
         .btn-tv {
-            background: #d99aaa;
+            padding: 10px 16px;
+
+            background: var(--rosa-escuro);
             color: white;
+
             border: none;
-            padding: 9px 14px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-weight: bold;
+            border-radius: 10px;
+
+            font-size: 12px;
+            font-weight: 800;
+
+            box-shadow: 0 3px 0 #a85d7b;
         }
 
         .btn-tv:hover {
-            background: #a85d75;
+            background: #a85d7b;
+            transform: translateY(-2px);
         }
 
         .btn-tv:disabled {
-            opacity: 0.6;
+            opacity: .6;
             cursor: not-allowed;
+            transform: none;
         }
 
+        .pacientes-fila > button {
+            margin-top: 8px;
+            padding: 11px 18px;
+
+            background: #b58eaf;
+            color: white;
+
+            border: none;
+            border-radius: 10px;
+
+            font-weight: 800;
+            box-shadow: 0 3px 0 #94708f;
+        }
+
+        .pacientes-fila > button:hover {
+            background: #a17a9b;
+            transform: translateY(-2px);
+        }
+
+        /* DIVISÓRIA */
+
+        hr {
+            width: min(90%, 900px);
+            margin: 30px auto;
+
+            border: none;
+            border-top: 2px dashed var(--rosa);
+        }
+
+        /* FORMULÁRIO */
+
+        main.container {
+            width: min(92%, 600px);
+            margin: 25px auto 45px;
+            padding: 30px;
+
+            background: var(--creme);
+            border: 2px solid white;
+            outline: 1px dashed var(--rosa);
+            outline-offset: -8px;
+            border-radius: 22px;
+
+            box-shadow: 0 12px 30px rgba(157, 62, 91, .12);
+
+            position: relative;
+            overflow: hidden;
+            animation: aparecer .8s ease;
+        }
+
+        main.container::before {
+            content: "୨୧";
+            position: absolute;
+            right: 19px;
+            top: 10px;
+
+            font-size: 40px;
+            color: var(--rosa);
+            opacity: .35;
+        }
+
+        main.container h2 {
+            color: var(--vinho);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            text-align: center;
+
+            padding-bottom: 17px;
+            margin-top: 0;
+
+            border-bottom: 1px dashed var(--rosa);
+        }
+
+        main.container label {
+            display: block;
+            margin: 17px 0 7px;
+
+            color: var(--vinho);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        main.container input,
+        main.container select,
+        main.container textarea {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #eacbd5;
+            border-radius: 11px;
+
+            background: #fff7fa;
+            color: var(--texto);
+
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+
+            outline: none;
+            transition: .2s;
+        }
+
+        main.container input:focus,
+        main.container select:focus,
+        main.container textarea:focus {
+            background: white;
+            border-color: var(--rosa-escuro);
+            box-shadow: 0 0 0 3px rgba(196, 95, 130, .12);
+        }
+
+        main.container textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        main.container select {
+            cursor: pointer;
+        }
+
+        /* RESULTADO DA CLASSIFICAÇÃO */
+
         #resultado {
-            margin: 12px 0;
-            padding: 10px;
-            border-radius: 8px;
+            margin: 15px 0;
+            padding: 12px;
+
+            border-radius: 10px;
+            font-weight: 800;
+            text-align: center;
+            font-size: 13px;
         }
 
         #resultado:empty {
@@ -121,28 +440,92 @@
 
         #resultado.vermelho {
             color: #8f1723;
-            background: #f8d4d5;
+            background: var(--vermelho-claro);
+            border: 1px solid #e9a0a8;
         }
 
         #resultado.amarelo {
             color: #76520b;
-            background: #fff0bd;
+            background: var(--amarelo-claro);
+            border: 1px solid #e9d28a;
         }
 
         #resultado.verde {
             color: #285c3b;
-            background: #d9edda;
+            background: var(--verde-claro);
+            border: 1px solid #a9d0b0;
         }
 
         .erro {
             color: #a32335;
         }
 
+        /* SALVAR */
+
+        #btnSalvar {
+            width: 100%;
+            margin-top: 12px;
+            padding: 15px;
+
+            background: linear-gradient(135deg, #d98eaa, #bd6f91);
+            color: white;
+
+            border: none;
+            border-radius: 12px;
+
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .5px;
+
+            box-shadow: 0 5px 0 #a85d7b;
+        }
+
+        #btnSalvar:hover {
+            background: #bd6f91;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #8f4e6c;
+        }
+
+        #btnSalvar:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* RODAPÉ */
+
+        .rodape-triagem {
+            text-align: center;
+            margin: 25px auto 0;
+            color: #a47b8c;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        /* ANIMAÇÕES */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @media (max-width: 500px) {
             .cabecalho-triagem,
             .pacientes-fila {
                 width: 94%;
-                padding: 16px;
+                padding: 20px;
+            }
+
+            .cabecalho-triagem h2 {
+                font-size: 23px;
             }
 
             .btn-abrir-tv {
@@ -156,15 +539,42 @@
             .fila-item button {
                 width: 100%;
             }
+
+            main.container {
+                padding: 23px;
+            }
+
+            body::before {
+                letter-spacing: 4px;
+                font-size: 15px;
+            }
+
+            .pacientes-fila h3 {
+                font-size: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- CABEÇALHO COM BOTÃO PARA ABRIR A TV -->
     <header class="cabecalho-triagem">
-        <h2>🏥 Triagem Hospitalar</h2>
+        <div>
+            <h2>🏥 Triagem Hospitalar</h2>
+            <p class="identificacao-hospital">
+                HOSPITAL SABRI · ATENDIMENTO COM CARINHO
+            </p>
+        </div>
 
         <button
             type="button"
@@ -174,7 +584,6 @@
         </button>
     </header>
 
-    <!-- FILA DE PACIENTES -->
     <section class="pacientes-fila">
 
         <h3>
@@ -186,17 +595,14 @@
             <p>Carregando pacientes...</p>
         </div>
 
-        <button
-            type="button"
-            onclick="carregarPacientes()">
-            🔄 Atualizar lista
+        <button type="button" onclick="carregarPacientes()">
+            ♡ Atualizar lista
         </button>
 
     </section>
 
     <hr>
 
-    <!-- FORMULÁRIO DE TRIAGEM -->
     <main class="container">
 
         <h2>🩺 Registrar Triagem</h2>
@@ -241,8 +647,12 @@
         <div id="resultado" role="status" aria-live="polite"></div>
 
         <button type="button" id="btnSalvar" onclick="salvar()">
-            Salvar Triagem
+            🎀 Salvar Triagem ♡
         </button>
+
+        <div class="rodape-triagem">
+            ୨୧ Hospital Sabri · Cuidando de você com carinho ♡
+        </div>
 
     </main>
 
@@ -349,7 +759,7 @@
                     erro.message || "Erro ao salvar a triagem.";
             } finally {
                 botao.disabled = false;
-                botao.textContent = "Salvar Triagem";
+                botao.textContent = "🎀 Salvar Triagem ♡";
             }
         }
 

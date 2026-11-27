@@ -6,345 +6,577 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sistema Hospitalar - TV</title>
+    <title>Hospital Sabri - Painel da TV</title>
 
     <link rel="stylesheet" href="css/style.css">
 
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
     <style>
-       
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap');
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+        :root {
+            --pink-bg: #fbedf3;
+            --pink-light: #fff7fa;
+            --pink: #f5d2e0;
+            --pink-medium: #e8a8c1;
+            --pink-dark: #c87998;
+            --wine: #92566e;
+            --cream: #fffaf6;
+            --purple: #e8dcef;
+            --text: #805668;
+        }
 
-:root {
-    --pink-bg: #fceaf1;
-    --pink-light: #fff6f8;
-    --pink: #f3c4d5;
-    --pink-medium: #e8a7bd;
-    --pink-dark: #bd718e;
-    --wine: #92566e;
-    --cream: #fffaf5;
-    --purple: #d9c9e5;
-}
+        body {
+            min-height: 100vh;
+            overflow: hidden;
 
-body {
-    min-height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    background-color: var(--pink-bg);
-    background-image:
-        linear-gradient(45deg, rgba(232,167,189,.10) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(232,167,189,.10) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(232,167,189,.10) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(232,167,189,.10) 75%);
-    background-size: 35px 35px;
-    background-position: 0 0, 0 17.5px, 17.5px -17.5px, -17.5px 0;
-}
+            font-family: 'Nunito', sans-serif;
 
-.tv-container {
-    width: 95vw;
-    height: 90vh;
-    display: flex;
-    gap: 20px;
-}
+            background:
+                radial-gradient(circle at 10% 15%, #fff 0, transparent 23%),
+                radial-gradient(circle at 90% 80%, #eadcf0 0, transparent 28%),
+                radial-gradient(#e9b7ca 0.8px, transparent 0.8px),
+                var(--pink-bg);
 
-.left-panel,
-.right-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-width: 0;
-}
+            background-size: auto, auto, 19px 19px, auto;
+            background-attachment: fixed;
 
-.left-panel {
-    width: 35%;
-}
+            position: relative;
+        }
 
-.right-panel {
-    width: 65%;
-}
+        /* DECORAÇÃO SUPERIOR */
 
-/* CAIXAS */
+        .top-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
 
-.box {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    min-width: 0;
-    overflow: hidden;
-    padding: 22px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e8a8c1 0px,
+                #e8a8c1 35px,
+                #fff1f6 35px,
+                #fff1f6 70px
+            );
 
-    background: var(--cream);
-    border: 2px solid white;
-    border-radius: 24px;
+            border-bottom: 3px solid white;
+            z-index: 20;
+        }
 
-    outline: 1px dashed var(--pink-medium);
-    outline-offset: -8px;
+        /* BRILHINHOS */
 
-    box-shadow: 0 5px 15px rgba(166, 100, 125, .10);
-}
+        #sparkle-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
 
-/* LAÇOS DECORATIVOS */
+        .sparkle {
+            position: absolute;
+            color: white;
+            text-shadow: 0 0 8px #d58ca5;
+            user-select: none;
 
-.box::before {
-    content: "୨୧";
-    position: absolute;
-    top: 9px;
-    right: 16px;
-    font-size: 34px;
-    color: var(--pink-dark);
-    z-index: 3;
-}
+            animation: sparkleFloat linear infinite;
+        }
 
-.box::after {
-    content: "♡";
-    position: absolute;
-    bottom: 10px;
-    left: 16px;
-    font-size: 23px;
-    color: var(--pink-medium);
-}
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
 
-/* TÍTULOS */
+            15% {
+                opacity: .8;
+            }
 
-.box-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.1vw;
-    font-weight: 700;
-    color: var(--wine);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 2;
-}
+            85% {
+                opacity: .8;
+            }
 
-/* GUICHÊ */
+            100% {
+                transform: translateY(-10vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
 
-.local-box {
-    flex: 1;
-    background: linear-gradient(145deg, #f9dce7, #f4c6d8);
-}
+        /* DECORAÇÕES */
 
-.local-box .box-title {
-    background: rgba(255,255,255,.55);
-    padding: 10px 28px;
-    border-radius: 30px;
-    border: 1px solid white;
-}
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: .5;
+            color: var(--pink-dark);
+        }
 
-.local-number {
-    font-family: 'DM Serif Display', serif;
-    font-size: 9vw;
-    line-height: 1;
-    color: #a85f7b;
-    text-shadow: 2px 3px 0 white;
-    overflow-wrap: anywhere;
-    position: relative;
-    z-index: 2;
-}
+        .decoration-left {
+            left: 12px;
+            top: 45%;
+            font-size: 65px;
+            transform: rotate(-15deg);
+        }
 
-/* HISTÓRICO */
+        .decoration-right {
+            right: 12px;
+            top: 48%;
+            font-size: 65px;
+            transform: rotate(15deg);
+        }
 
-.history-box {
-    flex: 1;
-    justify-content: flex-start;
-    background: #fff9fa;
-}
+        /* LAYOUT PRINCIPAL */
 
-.history-box .box-title {
-    font-size: 1.7vw;
-    background: #f8e2eb;
-    padding: 11px 15px;
-    border-radius: 30px;
-    width: 100%;
-    border: 1px solid white;
-}
+        .tv-container {
+            width: 95vw;
+            height: 88vh;
 
-#history-list {
-    list-style: none;
-    width: 100%;
-    color: var(--wine);
-    font-size: 1.2vw;
-    font-weight: 800;
-    text-align: left;
-    position: relative;
-    z-index: 2;
-}
+            display: flex;
+            gap: 20px;
 
-#history-list li {
-    padding: 12px 13px;
-    margin-bottom: 10px;
-    background: #fcebf1;
-    border: 1px solid white;
-    border-radius: 13px;
-    box-shadow: 0 2px 5px rgba(160, 90, 120, .08);
-}
+            position: relative;
+            z-index: 5;
+        }
 
-#history-list li::before {
-    content: "♡  ";
-    color: var(--pink-dark);
-}
+        .left-panel,
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
+        }
 
-/* PACIENTE */
+        .left-panel {
+            width: 35%;
+        }
 
-.patient-box {
-    flex: 3;
-    background: #f9dce7;
-    border: 2px solid white;
-}
+        .right-panel {
+            width: 65%;
+        }
 
-.patient-box .box-title {
-    background: #fff8fa;
-    padding: 13px 35px;
-    border: 1px solid white;
-    border-radius: 40px;
-    color: var(--pink-dark);
-}
+        /* CAIXAS */
 
-.patient-name {
-    font-family: 'DM Serif Display', serif;
-    font-size: 6.5vw;
-    font-weight: 400;
-    line-height: 1.15;
-    color: #a45f7a;
-    text-shadow: 2px 3px 0 white;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-    max-width: 100%;
-    position: relative;
-    z-index: 2;
-}
+        .box {
+            position: relative;
 
-/* LOGO */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
 
-.logo-box {
-    flex: 1;
-    background: #fff9f5;
-}
+            text-align: center;
+            min-width: 0;
+            overflow: hidden;
+            padding: 22px;
 
-.logo-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 2vw;
-    font-weight: 700;
-    color: var(--wine);
-    text-transform: uppercase;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-    z-index: 2;
-}
+            background: var(--cream);
 
-.logo-text img {
-    max-width: 150px;
-    max-height: 90px;
-    object-fit: contain;
-}
+            border: 3px solid white;
+            border-radius: 25px;
 
-/* ANIMAÇÃO */
+            outline: 2px dashed var(--pink-medium);
+            outline-offset: -9px;
 
-@keyframes flash {
-    0%, 100% {
-        transform: scale(1);
-    }
+            box-shadow:
+                0 8px 25px rgba(166, 80, 112, .12),
+                0 0 0 5px rgba(255, 255, 255, .35);
+        }
 
-    50% {
-        transform: scale(1.015);
-        box-shadow: 0 0 22px rgba(216, 144, 174, .4);
-    }
-}
+        .box::before {
+            content: "୨୧";
+            position: absolute;
+            top: 8px;
+            right: 15px;
 
-.flash {
-    animation: flash .5s ease 3;
-}
+            font-size: 34px;
+            color: var(--pink-dark);
+            opacity: .75;
+            z-index: 3;
+        }
 
-/* RESPONSIVIDADE */
+        .box::after {
+            content: "♡  ✧  ♡";
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
 
-@media (max-width: 700px) {
-    .tv-container {
-        width: 96vw;
-        height: 94vh;
-        gap: 9px;
-    }
+            font-size: 16px;
+            color: var(--pink-medium);
+            letter-spacing: 5px;
+        }
 
-    .left-panel,
-    .right-panel {
-        gap: 9px;
-    }
+        .box-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1vw;
+            font-weight: 700;
 
-    .left-panel {
-        width: 40%;
-    }
+            color: var(--wine);
+            letter-spacing: 2px;
+            text-transform: uppercase;
 
-    .right-panel {
-        width: 60%;
-    }
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
 
-    .box {
-        padding: 10px;
-        border-radius: 15px;
-    }
+        /* GUICHÊ */
 
-    .box-title,
-    .history-box .box-title {
-        font-size: 3vw;
-        margin-bottom: 10px;
-    }
+        .local-box {
+            flex: 1;
 
-    .local-number {
-        font-size: 12vw;
-    }
+            background:
+                radial-gradient(circle at top right, #fff8fa, transparent 45%),
+                linear-gradient(145deg, #f9e2eb, #f1c5d6);
 
-    .patient-name {
-        font-size: 7vw;
-    }
+            border-color: white;
+        }
 
-    .patient-box .box-title {
-        padding: 7px 14px;
-    }
+        .local-box .box-title {
+            background: rgba(255, 255, 255, .8);
+            padding: 12px 28px;
 
-    #history-list {
-        font-size: 2.5vw;
-    }
+            border-radius: 30px;
+            border: 2px solid white;
 
-    #history-list li {
-        padding: 7px;
-        margin-bottom: 6px;
-    }
+            color: var(--pink-dark);
 
-    .logo-text {
-        font-size: 3vw;
-    }
+            box-shadow: 0 4px 12px rgba(160, 70, 100, .1);
+        }
 
-    .logo-text img {
-        max-width: 90px;
-        max-height: 50px;
-    }
-}
+        .local-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 9vw;
+            line-height: 1;
 
-@media (prefers-reduced-motion: reduce) {
-    .flash {
-        animation: none;
-    }
-}
+            color: var(--wine);
+            text-shadow: 3px 4px 0 white;
 
+            overflow-wrap: anywhere;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HISTÓRICO */
+
+        .history-box {
+            flex: 1;
+            justify-content: flex-start;
+
+            background: linear-gradient(
+                145deg,
+                #fffaf7,
+                #f9edf3
+            );
+        }
+
+        .history-box .box-title {
+            font-size: 1.7vw;
+
+            background: #f4e7f2;
+            color: #966f91;
+
+            padding: 11px 15px;
+            border-radius: 30px;
+
+            width: 100%;
+            border: 2px solid white;
+        }
+
+        #history-list {
+            list-style: none;
+            width: 100%;
+
+            color: var(--wine);
+            font-size: 1.2vw;
+            font-weight: 800;
+            text-align: left;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        #history-list li {
+            padding: 12px 13px;
+            margin-bottom: 10px;
+
+            background: #fcebf1;
+            border: 1px solid white;
+            border-left: 4px solid var(--pink-dark);
+            border-radius: 13px;
+
+            box-shadow: 0 3px 8px rgba(160, 90, 120, .08);
+
+            overflow-wrap: anywhere;
+        }
+
+        #history-list li:nth-child(even) {
+            background: #f1eaf4;
+            border-left-color: #b58eaf;
+        }
+
+        #history-list li::before {
+            content: "♡ ";
+            color: var(--pink-dark);
+        }
+
+        /* PACIENTE */
+
+        .patient-box {
+            flex: 3;
+
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255, 255, 255, .8), transparent 30%),
+                linear-gradient(135deg, #f9e2eb, #f4cbdc, #fff0f5);
+
+            border: 3px solid white;
+            outline-color: #d98aa5;
+        }
+
+        .patient-box .box-title {
+            background: #fff8fa;
+            padding: 13px 35px;
+
+            border: 2px solid white;
+            border-radius: 40px;
+
+            color: var(--pink-dark);
+
+            box-shadow: 0 5px 15px rgba(160, 70, 100, .1);
+        }
+
+        .patient-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 6.5vw;
+            font-weight: 400;
+            line-height: 1.15;
+
+            color: var(--wine);
+            text-shadow: 3px 4px 0 white;
+
+            text-transform: uppercase;
+            overflow-wrap: anywhere;
+            max-width: 100%;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LOGO */
+
+        .logo-box {
+            flex: 1;
+
+            background: linear-gradient(
+                135deg,
+                #fffaf8,
+                #f9edf4
+            );
+
+            border-color: white;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2vw;
+            font-weight: 700;
+
+            color: var(--wine);
+            text-transform: uppercase;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-text img {
+            max-width: 150px;
+            max-height: 90px;
+            object-fit: contain;
+        }
+
+        .hospital-message {
+            margin-top: 7px;
+
+            font-size: 13px;
+            color: var(--pink-dark);
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        /* ANIMAÇÃO DA CHAMADA */
+
+        @keyframes flash {
+            0%, 100% {
+                transform: scale(1);
+
+                box-shadow:
+                    0 8px 25px rgba(166, 80, 112, .12),
+                    0 0 0 5px rgba(255, 255, 255, .35);
+            }
+
+            50% {
+                transform: scale(1.015);
+
+                box-shadow:
+                    0 0 35px rgba(216, 100, 145, .55),
+                    0 0 0 7px rgba(255, 255, 255, .5);
+            }
+        }
+
+        .flash {
+            animation: flash .5s ease 3;
+        }
+
+        /* RODAPÉ */
+
+        .bottom-decoration {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 13px;
+            z-index: 20;
+
+            background: repeating-linear-gradient(
+                90deg,
+                #e8a8c1 0,
+                #e8a8c1 18px,
+                #fff7fa 18px,
+                #fff7fa 36px,
+                #d8b9d9 36px,
+                #d8b9d9 54px,
+                #fff7fa 54px,
+                #fff7fa 72px
+            );
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 700px) {
+            .tv-container {
+                width: 96vw;
+                height: 94vh;
+                gap: 9px;
+            }
+
+            .left-panel,
+            .right-panel {
+                gap: 9px;
+            }
+
+            .left-panel {
+                width: 40%;
+            }
+
+            .right-panel {
+                width: 60%;
+            }
+
+            .box {
+                padding: 10px;
+                border-radius: 15px;
+            }
+
+            .box-title,
+            .history-box .box-title {
+                font-size: 3vw;
+                margin-bottom: 10px;
+            }
+
+            .local-number {
+                font-size: 12vw;
+            }
+
+            .patient-name {
+                font-size: 7vw;
+            }
+
+            .patient-box .box-title {
+                padding: 7px 14px;
+            }
+
+            #history-list {
+                font-size: 2.5vw;
+            }
+
+            #history-list li {
+                padding: 7px;
+                margin-bottom: 6px;
+            }
+
+            .logo-text {
+                font-size: 3vw;
+            }
+
+            .logo-text img {
+                max-width: 90px;
+                max-height: 50px;
+            }
+
+            .hospital-message {
+                font-size: 8px;
+            }
+
+            .box::before {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .tv-container {
+                gap: 6px;
+            }
+
+            .left-panel,
+            .right-panel {
+                gap: 6px;
+            }
+
+            .box {
+                padding: 7px;
+            }
+
+            .history-box .box-title {
+                padding: 7px 5px;
+            }
+
+            #history-list li {
+                font-size: 2.3vw;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flash,
+            .sparkle {
+                animation: none;
+            }
+        }
     </style>
 </head>
 
 <body>
+
+    <div class="top-decoration" aria-hidden="true"></div>
+
+    <div id="sparkle-container" aria-hidden="true"></div>
+
+    <div class="decoration decoration-left" aria-hidden="true">୨୧</div>
+    <div class="decoration decoration-right" aria-hidden="true">♡</div>
 
     <div class="tv-container">
 
@@ -366,6 +598,7 @@ body {
 
             <div class="box patient-box">
                 <div class="box-title">PACIENTE</div>
+
                 <div class="patient-name" id="patient-name">
                     AGUARDANDO...
                 </div>
@@ -373,11 +606,17 @@ body {
 
             <div class="box logo-box">
                 <div class="logo-text">
+
                     <img
                         src="img/hospitallogo.png"
-                        alt="Logo do Sistema Hospitalar">
+                        alt="Logo do Hospital Sabri">
 
-                    <span>Sistema Hospitalar</span>
+                    <span>Hospital Sabri</span>
+
+                    <div class="hospital-message">
+                        ♡ CUIDANDO DE VOCÊ ♡
+                    </div>
+
                 </div>
             </div>
 
@@ -385,8 +624,36 @@ body {
 
     </div>
 
+    <div class="bottom-decoration" aria-hidden="true"></div>
+
     <script>
         let ultimaChamadaId = null;
+
+        // Cria os brilhinhos decorativos.
+        function criarBrilhos() {
+            const container = document.getElementById("sparkle-container");
+            const quantidade = 45;
+            const simbolos = ["✧", "♡", "✦", "·"];
+
+            for (let i = 0; i < quantidade; i++) {
+                const brilho = document.createElement("span");
+
+                brilho.className = "sparkle";
+
+                brilho.textContent =
+                    simbolos[Math.floor(Math.random() * simbolos.length)];
+
+                brilho.style.left = Math.random() * 100 + "%";
+                brilho.style.fontSize = (9 + Math.random() * 16) + "px";
+                brilho.style.opacity = (0.25 + Math.random() * 0.6).toString();
+                brilho.style.animationDuration = (8 + Math.random() * 12) + "s";
+                brilho.style.animationDelay = (-Math.random() * 15) + "s";
+
+                container.appendChild(brilho);
+            }
+        }
+
+        criarBrilhos();
 
         async function atualizar() {
             try {
@@ -399,6 +666,7 @@ body {
                 const data = await resposta.json();
 
                 const chamada = data.chamada;
+
                 const historico = Array.isArray(data.historico)
                     ? data.historico
                     : [];
@@ -413,7 +681,6 @@ body {
                     document.getElementById("patient-name").textContent =
                         chamada.paciente || chamada.patient || "AGUARDANDO...";
 
-                    // Anima a caixa quando chega uma chamada nova.
                     if (
                         chamada.id != null &&
                         chamada.id !== ultimaChamadaId
@@ -425,15 +692,14 @@ body {
 
                         patientBox.classList.remove("flash");
 
-                        // Força a animação a reiniciar.
                         void patientBox.offsetWidth;
 
                         patientBox.classList.add("flash");
                     }
                 }
 
-                // Atualiza o histórico de chamadas.
                 const lista = document.getElementById("history-list");
+
                 lista.replaceChildren();
 
                 historico.slice(0, 4).forEach(item => {
@@ -444,7 +710,9 @@ body {
                         : "GUICHÊ";
 
                     const numero = item.localNumero || "---";
-                    const nome = item.paciente || item.patient || "Paciente";
+
+                    const nome =
+                        item.paciente || item.patient || "Paciente";
 
                     li.textContent = `${tipo} ${numero} - ${nome}`;
 
@@ -463,4 +731,4 @@ body {
     </script>
 
 </body>
-</html> 
+</html>

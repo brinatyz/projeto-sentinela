@@ -5,7 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hospital Sab - Login</title>
+
+    <title>Hospital Sabri - Login</title>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -17,14 +18,14 @@
         }
 
         :root {
-            --pink-bg: #fcecf2;
-            --pink-light: #fff7f9;
-            --pink: #f2c5d5;
-            --pink-medium: #e8a8be;
-            --pink-dark: #bd718e;
-            --wine: #92566e;
-            --cream: #fffaf4;
-            --text: #805668;
+            --pink-bg: #f9e3ec;
+            --pink-light: #fff7fa;
+            --pink: #f5bfd2;
+            --pink-medium: #e99ab8;
+            --pink-dark: #cf7196;
+            --wine: #914b68;
+            --text: #805365;
+            --gold: #d9b77c;
         }
 
         body {
@@ -33,14 +34,66 @@
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            padding: 25px;
+            padding: 45px 20px;
+            overflow-x: hidden;
 
             font-family: 'Nunito', sans-serif;
-            background-color: var(--pink-bg);
 
+            background-color: var(--pink-bg);
             background-image:
-                radial-gradient(#e9b7ca .8px, transparent .8px);
-            background-size: 19px 19px;
+                radial-gradient(#fff 1.5px, transparent 1.5px),
+                radial-gradient(#e8b4c7 1px, transparent 1px);
+
+            background-size: 32px 32px, 55px 55px;
+            background-position: 0 0, 15px 20px;
+        }
+
+        /* DETALHES DECORATIVOS */
+
+        .sparkle {
+            position: fixed;
+            color: white;
+            font-size: 24px;
+            pointer-events: none;
+            animation: sparkle 3s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .sparkle:nth-child(1) {
+            top: 15%;
+            left: 12%;
+        }
+
+        .sparkle:nth-child(2) {
+            top: 25%;
+            right: 13%;
+            animation-delay: 1s;
+            color: var(--gold);
+        }
+
+        .sparkle:nth-child(3) {
+            bottom: 18%;
+            left: 17%;
+            animation-delay: 1.5s;
+        }
+
+        .sparkle:nth-child(4) {
+            bottom: 25%;
+            right: 15%;
+            animation-delay: .5s;
+            color: var(--pink-dark);
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: .4;
+                transform: scale(.8) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.25) rotate(15deg);
+            }
         }
 
         /* LOGO */
@@ -49,95 +102,159 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 18px;
             position: relative;
-        }
-
-        .logo-area::before {
-            content: "୨୧";
-            position: absolute;
-            top: -17px;
-            right: -32px;
-            font-size: 37px;
-            color: var(--pink-dark);
+            margin-bottom: 20px;
+            z-index: 2;
+            animation: appear .8s ease;
         }
 
         .logo-area img {
-            width: 180px;
+            width: 185px;
             height: 125px;
             object-fit: contain;
-            filter: drop-shadow(0 5px 8px rgba(160, 95, 120, .12));
+            filter: drop-shadow(0 6px 9px rgba(170, 93, 124, .15));
         }
 
-        /* CARTÃO DE LOGIN */
+        .logo-area::before {
+            content: "✧";
+            position: absolute;
+            top: -13px;
+            right: -28px;
+            color: var(--gold);
+            font-size: 32px;
+        }
+
+        .logo-area::after {
+            content: "♡";
+            position: absolute;
+            bottom: 7px;
+            left: -28px;
+            color: var(--pink-dark);
+            font-size: 25px;
+        }
+
+        /* CARTÃO */
 
         .container {
             width: 100%;
-            max-width: 410px;
-            padding: 38px 35px;
+            max-width: 430px;
+            padding: 43px 38px;
 
-            background: var(--cream);
-            border: 2px solid white;
-            outline: 1px dashed var(--pink-medium);
-            outline-offset: -9px;
-            border-radius: 25px;
+            background: linear-gradient(
+                145deg,
+                #fffdfb,
+                #fff0f5,
+                #fff9fb
+            );
+
+            border: 3px solid white;
+            outline: 2px dashed var(--pink-medium);
+            outline-offset: -11px;
+
+            border-radius: 27px;
 
             box-shadow:
-                0 8px 25px rgba(160, 95, 120, .10);
+                0 15px 40px rgba(155, 85, 113, .16),
+                0 0 0 8px rgba(255, 255, 255, .35);
 
             text-align: center;
             position: relative;
+            z-index: 2;
+
+            animation: cardAppear .8s ease;
         }
 
         .container::before {
-            content: "♡";
+            content: "🎀";
             position: absolute;
-            top: 15px;
-            left: 19px;
-            color: var(--pink-medium);
-            font-size: 23px;
+            top: 13px;
+            left: 17px;
+            font-size: 25px;
+            transform: rotate(-10deg);
         }
 
         .container::after {
-            content: "♡";
-            position: absolute;
-            bottom: 12px;
-            right: 19px;
-            color: var(--pink-medium);
-            font-size: 23px;
+            content: "♡  ✧  ୨୧  ✧  ♡";
+            display: block;
+            margin-top: 24px;
+            color: var(--pink-dark);
+            font-size: 15px;
+            letter-spacing: 4px;
         }
 
-        /* TÍTULO */
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* TÍTULOS */
 
         .decoration {
             color: var(--pink-dark);
-            font-size: 21px;
+            font-size: 23px;
             letter-spacing: 7px;
-            margin-bottom: 9px;
+            margin-bottom: 12px;
         }
 
         h2 {
             font-family: 'DM Serif Display', serif;
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 400;
             color: var(--wine);
-            margin-bottom: 7px;
+            margin-bottom: 8px;
+            text-shadow: 1px 2px 0 #f8dce7;
         }
 
         .subtitle {
-            color: #b18a9b;
+            color: var(--pink-dark);
             font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 1px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
+        }
+
+        .welcome {
+            display: inline-block;
+            padding: 9px 17px;
+            margin-bottom: 25px;
+
+            background: #ffe5ee;
+            border: 1px solid #f3c1d3;
+            border-radius: 25px;
+
+            color: var(--wine);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .5px;
+
+            box-shadow: 0 3px 0 #f1cad8;
         }
 
         /* CAMPOS */
 
         .input-group {
             text-align: left;
-            margin-bottom: 17px;
+            margin-bottom: 18px;
         }
 
         .input-group label {
@@ -145,48 +262,50 @@
             color: var(--wine);
             font-size: 13px;
             font-weight: 900;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
         input {
             width: 100%;
-            padding: 14px 16px;
+            padding: 15px 16px;
 
-            border: 1px solid #ebced9;
-            border-radius: 11px;
-            background: #fff7f9;
+            border: 1.5px solid #edc2d1;
+            border-radius: 13px;
 
+            background: #fff5f8;
             outline: none;
+
             color: var(--text);
             font-family: 'Nunito', sans-serif;
             font-size: 14px;
             font-weight: 700;
 
-            transition: .2s;
+            transition: .25s;
         }
 
         input::placeholder {
-            color: #c9a7b5;
+            color: #c99eaf;
             font-weight: 500;
         }
 
         input:focus {
             background: white;
             border-color: var(--pink-dark);
-            box-shadow: 0 0 0 3px rgba(232, 168, 190, .2);
+            box-shadow: 0 0 0 4px rgba(207, 113, 150, .15);
+            transform: translateY(-2px);
         }
 
         /* BOTÃO */
 
         button {
             width: 100%;
-            margin-top: 9px;
-            padding: 15px;
+            margin-top: 10px;
+            padding: 16px;
 
-            border: none;
-            border-radius: 12px;
+            border: 2px solid #c96d91;
+            border-radius: 14px;
 
-            background: var(--pink-dark);
+            background: linear-gradient(135deg, #e99ab8, #cf7196);
             color: white;
 
             font-family: 'Nunito', sans-serif;
@@ -196,13 +315,15 @@
             text-transform: uppercase;
 
             cursor: pointer;
-            box-shadow: 0 4px 0 #a85d79;
-            transition: .2s;
+
+            box-shadow: 0 5px 0 #ad587c;
+            transition: .25s;
         }
 
         button:hover {
-            background: #a85d79;
-            transform: translateY(-2px);
+            background: linear-gradient(135deg, #d982a5, #b85f85);
+            box-shadow: 0 7px 0 #9e4d70;
+            transform: translateY(-3px);
         }
 
         button:active {
@@ -213,30 +334,65 @@
         /* RODAPÉ */
 
         .footer {
-            margin-top: 22px;
-            color: #b18a9b;
+            margin-top: 27px;
+            color: var(--wine);
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 900;
             letter-spacing: 1px;
             text-align: center;
+            z-index: 2;
         }
 
         .footer span {
             color: var(--pink-dark);
         }
 
+        .footer-decoration {
+            display: block;
+            margin-top: 9px;
+            color: var(--pink-dark);
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            font-style: italic;
+            letter-spacing: .5px;
+        }
+
+        ::selection {
+            background: var(--pink-medium);
+            color: white;
+        }
+
+        /* RESPONSIVIDADE */
+
         @media (max-width: 480px) {
+            body {
+                padding: 35px 15px;
+            }
+
             .container {
-                padding: 35px 24px;
+                padding: 39px 25px;
             }
 
             .logo-area img {
-                width: 150px;
+                width: 155px;
                 height: 110px;
             }
 
             h2 {
-                font-size: 28px;
+                font-size: 29px;
+            }
+
+            .sparkle {
+                font-size: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -244,8 +400,13 @@
 
 <body>
 
+    <div class="sparkle">✧</div>
+    <div class="sparkle">♡</div>
+    <div class="sparkle">✦</div>
+    <div class="sparkle">✧</div>
+
     <div class="logo-area">
-        <img src="img/hospitallogo.png" alt="Logo do Hospital">
+        <img src="img/hospitallogo.png" alt="Logo do Hospital Sabri">
     </div>
 
     <div class="container">
@@ -254,10 +415,15 @@
 
         <h2>Sistema Hospitalar</h2>
 
-        <p class="subtitle">Hospital Sab · Acesso ao sistema</p>
+        <p class="subtitle">Hospital Sabri · Acesso ao sistema</p>
+
+        <div class="welcome">
+            ✨ Bem-vindo(a)! Seu cuidado começa aqui. ✨
+        </div>
 
         <div class="input-group">
             <label for="usuario">Usuário</label>
+
             <input
                 id="usuario"
                 type="text"
@@ -267,6 +433,7 @@
 
         <div class="input-group">
             <label for="senha">Senha</label>
+
             <input
                 id="senha"
                 type="password"
@@ -279,22 +446,33 @@
     </div>
 
     <div class="footer">
-        FEITO COM <span>♡</span> · HOSPITAL PRO
+        FEITO COM <span>♡</span> · HOSPITAL SABRI
+
+        <span class="footer-decoration">
+            Cuidar também é um gesto de carinho. ✧
+        </span>
     </div>
 
     <script>
         function login() {
+
             fetch("/login", {
+
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify({
                     usuario: document.getElementById("usuario").value,
                     senha: document.getElementById("senha").value
                 })
+
             })
+
             .then(async r => {
+
                 const data = await r.json();
 
                 if (!r.ok) {
@@ -302,29 +480,51 @@
                 }
 
                 return data;
+
             })
+
             .then(data => {
+
                 if (data.tipo === "triagem") {
+
                     location.href = "triagem.html";
+
                 } else if (data.tipo === "medico") {
+
                     location.href = "medico.html";
+
                 } else if (data.tipo === "atendimento") {
+
                     location.href = "atendimento.html";
+
                 } else {
+
                     alert("Tipo de usuário não reconhecido.");
+
                 }
+
             })
+
             .catch(error => {
+
                 alert(error.message);
+
             });
+
         }
 
         // Atalho de administração
+
         window.addEventListener("keydown", function(e) {
+
             if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") {
+
                 e.preventDefault();
+
                 window.location.href = "admin.html";
+
             }
+
         });
     </script>
 

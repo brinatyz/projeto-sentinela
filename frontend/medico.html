@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -6,78 +5,591 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Painel Médico</title>
+    <title>Hospital Sabri - Painel Médico</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        .btn-tv {
-            background-color: rgb(237, 147, 243);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-top: 8px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        .btn-tv:hover {
-            background: rgb(216, 145, 214);
+        :root {
+            --pink-bg: #fbedf3;
+            --pink-light: #fff7fa;
+            --pink-card: #fffdfc;
+            --pink: #f5d2e0;
+            --pink-medium: #e8a8c1;
+            --pink-dark: #c87998;
+            --wine: #92566e;
+            --purple: #e7daf2;
+            --cream: #fffaf6;
+            --border: #f0d4e0;
+            --text: #805668;
+            --green: #a9c8ad;
+            --yellow: #ead29a;
+            --red: #e6a0a8;
+            --shadow: 0 8px 25px rgba(160, 95, 120, .10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 4%;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(circle at 10% 10%, #fff 0, transparent 25%),
+                radial-gradient(circle at 90% 80%, #f0dff2 0, transparent 30%),
+                radial-gradient(#e9b7ca 0.8px, transparent 0.8px),
+                var(--pink-bg);
+
+            background-size: auto, auto, 19px 19px, auto;
+            background-attachment: fixed;
+        }
+
+        /* DECORAÇÕES DO FUNDO */
+
+        body::before {
+            content: "♡";
+            position: fixed;
+            top: 12%;
+            left: -25px;
+            font-size: 150px;
+            color: rgba(203, 132, 162, .13);
+            pointer-events: none;
+            animation: flutuar 6s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "୨୧";
+            position: fixed;
+            bottom: 4%;
+            right: -15px;
+            font-size: 130px;
+            color: rgba(203, 132, 162, .15);
+            pointer-events: none;
+            animation: flutuar 7s ease-in-out infinite reverse;
+            z-index: -1;
+        }
+
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0) rotate(-8deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(8deg);
+            }
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* DECORAÇÃO SUPERIOR */
+
+        .top-decoration {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 13px;
+
+            text-align: center;
+            background: repeating-linear-gradient(
+                90deg,
+                #e8a8c1 0px,
+                #e8a8c1 35px,
+                #fff1f5 35px,
+                #fff1f5 70px
+            );
+
+            border: 3px solid white;
+            border-bottom: 5px solid #d58ba2;
+            border-radius: 18px 18px 0 0;
+
+            color: white;
+            font-size: 20px;
+            letter-spacing: 9px;
+
+            box-shadow: var(--shadow);
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 35px;
+
+            background: var(--cream);
+            border: 2px solid white;
+            outline: 1px dashed var(--pink-medium);
+            outline-offset: -9px;
+
+            border-radius: 0 0 23px 23px;
+            box-shadow: var(--shadow);
+
+            position: relative;
+            z-index: 2;
+
+            animation: aparecer .7s ease;
+        }
+
+        .container::before {
+            content: "୨୧";
+            position: absolute;
+            top: 12px;
+            right: 25px;
+            font-size: 38px;
+            color: var(--pink-dark);
+        }
+
+        /* CABEÇALHO */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+
+            padding-bottom: 24px;
+            margin-bottom: 25px;
+
+            border-bottom: 1px dashed var(--pink-medium);
+        }
+
+        .header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--wine);
+            font-size: 31px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin-top: 6px;
+            color: #aa7c8d;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .header-decoration {
+            color: var(--pink-dark);
+            font-size: 20px;
+            margin-bottom: 7px;
+            letter-spacing: 5px;
+        }
+
+        /* BOTÕES */
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+
+            background: var(--pink-dark);
+            color: white;
+
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+
+            cursor: pointer;
+            transition: .2s;
+
+            box-shadow: 0 4px 0 #ad6381;
+        }
+
+        button:hover {
+            background: #d58ba8;
+            box-shadow: 0 4px 0 #a85d7b;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: none;
         }
 
         .btn-abrir-tv {
-            background: rgb(182, 84, 189);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            font-size: 14px;
-            cursor: pointer;
+            background: #b58eaf;
+            box-shadow: 0 4px 0 #8e6b8a;
         }
 
         .btn-abrir-tv:hover {
-            background: rgb(145, 57, 153);
+            background: var(--pink-dark);
+            box-shadow: 0 4px 0 #ad6381;
         }
+
+        .btn-tv {
+            margin-top: 12px;
+            background: var(--pink-dark);
+            box-shadow: 0 4px 0 #ad6381;
+        }
+
+        /* CONSULTÓRIO */
 
         .consultorio-input {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            background: white;
-            padding: 10px 14px;
-            border-radius: 6px;
-            border: 1px solid gray;
+            gap: 12px;
             flex-wrap: wrap;
+
+            margin-bottom: 27px;
+            padding: 17px 20px;
+
+            background: #fff0f5;
+            border: 1px dashed var(--pink-medium);
+            border-radius: 14px;
+
+            color: var(--wine);
+            font-size: 13px;
         }
 
         .consultorio-input label {
-            font-weight: bold;
+            font-weight: 900;
+            margin: 0;
         }
 
         .consultorio-input input {
-            width: 60px;
+            width: 65px;
+            padding: 8px;
             text-align: center;
+
+            background: white;
+            border: 1px solid var(--pink-medium);
+            border-radius: 9px;
+
+            color: var(--wine);
             font-size: 16px;
-            font-weight: bold;
-            padding: 4px 8px;
-            border: 1px solid gray;
-            border-radius: 4px;
+            font-weight: 900;
         }
 
+        #ajuda-consultorio {
+            color: #a47b8c;
+            font-size: 12px;
+        }
+
+        /* TÍTULOS */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+
+            border-bottom: 1px dashed var(--pink-medium);
+        }
+
+        .section-heading h2,
+        .section-heading h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--wine);
+            font-size: 24px;
+        }
+
+        .section-heading span {
+            color: var(--pink-dark);
+            font-size: 21px;
+        }
+
+        /* LISTA DE PACIENTES */
+
+        #triagens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        #triagens > p {
+            padding: 20px;
+            background: #fff3f7;
+            border: 1px dashed var(--pink-medium);
+            border-radius: 13px;
+            text-align: center;
+            color: var(--wine);
+            font-weight: 700;
+        }
+
+        .card {
+            padding: 20px;
+
+            background: #fff3f7;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--pink-dark);
+            border-radius: 15px;
+
+            box-shadow: 0 4px 12px rgba(160, 90, 115, .07);
+
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.8;
+
+            transition: .2s;
+            animation: aparecer .4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(160, 90, 115, .12);
+        }
+
+        .card h3 {
+            margin-bottom: 9px;
+            color: var(--wine);
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+        }
+
+        .card p {
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .card p span {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 20px;
+            background: #f3e6f1;
+            color: #815b80;
+            font-weight: 900;
+        }
+
+        /* CLASSIFICAÇÃO DE RISCO */
+
+        .card p span.vermelho {
+            background: #f8dadd;
+            color: #a52e40;
+        }
+
+        .card p span.amarelo {
+            background: #fff0cb;
+            color: #96701e;
+        }
+
+        .card p span.verde {
+            background: #e0efdf;
+            color: #3e7547;
+        }
+
+        /* DIVISÓRIA */
+
+        hr {
+            margin: 35px 0;
+            border: none;
+            border-top: 1px dashed var(--pink-medium);
+        }
+
+        /* CONSULTA */
+
+        .consultation-section {
+            padding: 25px;
+
+            background: #fff3f7;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 5px 15px rgba(160, 90, 115, .05);
+        }
+
+        .consultation-section h3 {
+            margin-bottom: 20px;
+            color: var(--wine);
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        label {
+            display: block;
+            margin: 13px 0 7px;
+
+            color: var(--wine);
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+
+            border: 1px solid #eacbd5;
+            border-radius: 11px;
+
+            background: #fffafa;
+            color: var(--text);
+
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            background: white;
+            border-color: var(--pink-dark);
+            box-shadow: 0 0 0 3px rgba(196, 95, 130, .12);
+        }
+
+        input[readonly] {
+            background: #f9eaf0;
+            color: var(--wine);
+            font-weight: 700;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        #btnSalvar {
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px;
+
+            background: linear-gradient(135deg, #d58ba8, #bd6f91);
+            box-shadow: 0 5px 0 #a85d7b;
+
+            font-size: 14px;
+            letter-spacing: .5px;
+        }
+
+        #btnSalvar:hover {
+            background: linear-gradient(135deg, #c87998, #a95f80);
+            box-shadow: 0 5px 0 #8f4e6c;
+        }
+
+        #btnSalvar:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+        }
+
+        /* MENSAGEM */
+
         .mensagem {
-            margin-top: 12px;
+            margin-top: 15px;
+            color: #66866b;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* RODAPÉ */
+
+        .decoracao-final {
+            margin-top: 30px;
+            padding-top: 20px;
+
+            border-top: 1px dashed var(--pink-medium);
+
+            text-align: center;
+            color: #ae8493;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .container {
+                padding: 27px 19px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .header h2 {
+                font-size: 25px;
+            }
+
+            .container::before {
+                font-size: 28px;
+                right: 15px;
+            }
+
+            .consultation-section {
+                padding: 18px;
+            }
+
+            .top-decoration {
+                font-size: 16px;
+                letter-spacing: 5px;
+            }
+
+            .section-heading h2,
+            .section-heading h3 {
+                font-size: 21px;
+            }
+
+            .btn-abrir-tv {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <div class="top-decoration">
+        ♡ ✧ ୨୧ ✧ ♡
+    </div>
+
     <div class="container">
 
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
-            <h2 style="margin: 0;">🏥 Painel Médico</h2>
+        <div class="header">
+
+            <div>
+                <div class="header-decoration">
+                    ♡ ✧ ୨୧ ✧ ♡
+                </div>
+
+                <h2>🏥 Painel Médico</h2>
+
+                <p>HOSPITAL SABRI · SISTEMA HOSPITALAR</p>
+            </div>
 
             <button
                 type="button"
@@ -85,10 +597,12 @@
                 onclick="window.open('tv.html', '_blank')">
                 📺 Abrir Tela da TV
             </button>
+
         </div>
 
         <div class="consultorio-input">
-            <label for="consultorio-num">Meu consultório:</label>
+
+            <label for="consultorio-num">୨୧ Meu consultório:</label>
 
             <input
                 type="text"
@@ -98,11 +612,16 @@
                 aria-describedby="ajuda-consultorio">
 
             <span id="ajuda-consultorio">
-                Este número será exibido na TV ao chamar o paciente.
+                Este número será exibido na TV ao chamar o paciente. ♡
             </span>
+
         </div>
 
-        <h2>🩺 Pacientes na fila</h2>
+        <div class="section-heading">
+            <span>୨୧</span>
+            <h2>Pacientes na fila</h2>
+            <span>♡</span>
+        </div>
 
         <div id="triagens">
             <p>Carregando pacientes...</p>
@@ -110,27 +629,35 @@
 
         <hr>
 
-        <h3>Consulta</h3>
+        <div class="consultation-section">
 
-        <label for="paciente">Paciente:</label>
-        <input id="paciente" placeholder="Selecione um paciente" readonly>
+            <h3>🩺 Consulta médica</h3>
 
-        <label for="diagnostico">Diagnóstico:</label>
-        <input id="diagnostico" placeholder="Diagnóstico">
+            <label for="paciente">Paciente:</label>
+            <input id="paciente" placeholder="Selecione um paciente" readonly>
 
-        <label for="medicacao">Medicação:</label>
-        <select id="medicacao">
-            <option value="">Selecione a medicação</option>
-        </select>
+            <label for="diagnostico">Diagnóstico:</label>
+            <input id="diagnostico" placeholder="Diagnóstico">
 
-        <label for="obs">Observações:</label>
-        <textarea id="obs" placeholder="Observações"></textarea>
+            <label for="medicacao">Medicação:</label>
+            <select id="medicacao">
+                <option value="">Selecione a medicação</option>
+            </select>
 
-        <button type="button" id="btnSalvar" onclick="salvar()">
-            Salvar consulta
-        </button>
+            <label for="obs">Observações:</label>
+            <textarea id="obs" placeholder="Observações"></textarea>
 
-        <p id="mensagem" class="mensagem" role="status"></p>
+            <button type="button" id="btnSalvar" onclick="salvar()">
+                🎀 Salvar consulta ♡
+            </button>
+
+            <p id="mensagem" class="mensagem" role="status"></p>
+
+        </div>
+
+        <div class="decoracao-final">
+            ୨୧ Hospital Sabri · Cuidando de você com carinho ♡ ୨୧
+        </div>
 
     </div>
 
@@ -158,7 +685,7 @@
                 div.replaceChildren();
 
                 if (data.length === 0) {
-                    div.textContent = "Nenhum paciente aguardando atendimento médico.";
+                    div.textContent = "Nenhum paciente aguardando atendimento médico. ♡";
                     return;
                 }
 
@@ -197,7 +724,7 @@
                     const botao = document.createElement("button");
                     botao.type = "button";
                     botao.className = "btn-tv";
-                    botao.textContent = "Atender";
+                    botao.textContent = "♡ Atender";
                     botao.addEventListener("click", () => selecionar(index));
 
                     card.append(
@@ -335,7 +862,7 @@
                 }
 
                 mensagem.textContent =
-                    resultado.mensagem || "Consulta salva com sucesso!";
+                    resultado.mensagem || "Consulta salva com sucesso! ♡";
 
                 document.getElementById("paciente").value = "";
                 document.getElementById("diagnostico").value = "";
@@ -350,7 +877,7 @@
                     erro.message || "Erro ao salvar a consulta.";
             } finally {
                 botao.disabled = false;
-                botao.textContent = "Salvar consulta";
+                botao.textContent = "🎀 Salvar consulta ♡";
             }
         }
 
