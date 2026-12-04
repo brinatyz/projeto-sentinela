@@ -11,930 +11,730 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
-
-/* ==========================================
-   HOSPITAL SABRI
-   Y2K COQUETTE • PINK VINTAGE • 2000s
-========================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --pink-bg: #f6c2d6;
-    --pink-light: #fff1f6;
-    --pink: #f3a5c2;
-    --pink-medium: #e77fa8;
-    --pink-dark: #c94f83;
-    --hot-pink: #e94c91;
-
-    --cream: #fffbea;
-    --white: #ffffff;
-
-    --text: #85445f;
-    --border: #edb0c7;
-    --shadow: rgba(176, 67, 111, .20);
-}
-
-/* ==========================================
-   FUNDO XADREZ Y2K
-========================================== */
-
-body {
-    min-height: 100vh;
-    padding: 65px 20px 45px;
-
-    font-family: 'Nunito', sans-serif;
-    color: var(--text);
-
-    background-color: var(--pink-bg);
-
-    background-image:
-        radial-gradient(circle, #fff 2px, transparent 2.5px),
-        repeating-linear-gradient(
-            45deg,
-            rgba(255,255,255,.20) 0px,
-            rgba(255,255,255,.20) 2px,
-            transparent 2px,
-            transparent 13px
-        ),
-        repeating-linear-gradient(
-            135deg,
-            #f8c5d8 0px,
-            #f8c5d8 18px,
-            #f2a9c4 18px,
-            #f2a9c4 36px,
-            #ffeaf1 36px,
-            #ffeaf1 54px
-        );
-
-    background-size:
-        38px 38px,
-        100% 100%,
-        110px 110px;
-
-    position: relative;
-    overflow-x: hidden;
-}
-
-/* Detalhe lateral */
-
-body::before {
-    content: "♡ ✧ ♡ ✧ ♡ ✧ ♡";
-
-    position: fixed;
-    left: 0;
-    top: 0;
-
-    height: 100vh;
-    width: 30px;
-
-    writing-mode: vertical-rl;
-    text-align: center;
-
-    letter-spacing: 10px;
-    font-size: 17px;
-
-    color: white;
-    opacity: .8;
-
-    background: rgba(219, 92, 143, .45);
-
-    border-right: 2px dashed white;
-
-    pointer-events: none;
-    z-index: 5;
-}
-
-/* ==========================================
-   BARRA SUPERIOR
-========================================== */
-
-.top-decoration {
-    position: fixed;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 35px;
-
-    z-index: 20;
-
-    background:
-        radial-gradient(circle, white 3px, transparent 4px)
-        10px 10px / 38px 25px repeat-x,
-        linear-gradient(
-            90deg,
-            #d9578c,
-            #f3a1bf,
-            #d9578c,
-            #f3a1bf
-        );
-
-    border-bottom: 3px solid white;
-
-    box-shadow: 0 3px 12px rgba(166, 57, 105, .2);
-}
-
-.top-decoration::after {
-    content: "♡ HOSPITAL SABRI ✧ PINK DREAMS ♡";
-
-    position: absolute;
-    width: 100%;
-
-    text-align: center;
-    top: 10px;
-
-    color: white;
-
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-/* ==========================================
-   ESTRELAS FLUTUANTES
-========================================== */
-
-.floating-star {
-    position: fixed;
-    top: -30px;
-
-    color: white;
-    font-size: 22px;
-
-    opacity: 0;
-    pointer-events: none;
-
-    z-index: 6;
-
-    text-shadow: 0 0 8px white;
-
-    animation: floatingStars 11s linear infinite;
-}
-
-.floating-star:nth-of-type(2) {
-    left: 15%;
-    animation-delay: 1s;
-}
-
-.floating-star:nth-of-type(3) {
-    left: 40%;
-    animation-delay: 4s;
-}
-
-.floating-star:nth-of-type(4) {
-    left: 75%;
-    animation-delay: 2s;
-}
-
-.floating-star:nth-of-type(5) {
-    left: 90%;
-    animation-delay: 6s;
-}
-
-@keyframes floatingStars {
-    0% {
-        transform: translateY(-20px) rotate(0deg) scale(.6);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: .9;
-    }
-
-    50% {
-        transform: translateY(50vh) rotate(180deg) scale(1.2);
-    }
-
-    100% {
-        transform: translateY(110vh) rotate(360deg) scale(.7);
-        opacity: 0;
-    }
-}
-
-/* ==========================================
-   CONTAINER PRINCIPAL
-========================================== */
-
-.container {
-    position: relative;
-    z-index: 2;
-
-    width: 100%;
-    max-width: 880px;
-
-    margin: 0 auto;
-    padding: 42px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #fffefa 0%,
-            #fff0f5 50%,
-            #fff9f1 100%
-        );
-
-    border: 4px solid white;
-    border-radius: 28px;
-
-    outline: 2px dashed #e88bb0;
-    outline-offset: -13px;
-
-    box-shadow:
-        0 12px 0 #d9789f,
-        0 18px 35px rgba(147, 51, 91, .20),
-        0 0 0 8px rgba(255,255,255,.35);
-
-    animation: containerEnter .8s ease both;
-}
-
-@keyframes containerEnter {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.97);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Laço decorativo */
-
-.container::before {
-    content: "🎀";
-
-    position: absolute;
-    top: -27px;
-    right: 25px;
-
-    font-size: 47px;
-
-    filter: drop-shadow(2px 3px 2px rgba(180, 65, 112, .2));
-
-    animation: bowMove 3s ease-in-out infinite;
-}
-
-@keyframes bowMove {
-    0%, 100% {
-        transform: rotate(10deg);
-    }
-
-    50% {
-        transform: rotate(-8deg) translateY(-4px);
-    }
-}
-
-.container::after {
-    content: "୨୧ ✧ ♡ ✧ ୨୧";
-
-    display: block;
-
-    margin-top: 30px;
-
-    text-align: center;
-
-    color: var(--pink-dark);
-
-    letter-spacing: 8px;
-    font-size: 21px;
-}
-
-/* ==========================================
-   VOLTAR
-========================================== */
-
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    margin-bottom: 25px;
-
-    color: var(--pink-dark);
-    text-decoration: none;
-
-    font-size: 13px;
-    font-weight: 900;
-
-    background: #ffe2ec;
-
-    padding: 10px 17px;
-
-    border: 1px solid #f2a9c4;
-    border-radius: 25px;
-
-    box-shadow: 0 3px 0 #e89ab7;
-
-    transition: .25s;
-}
-
-.back-link:hover {
-    transform: translateX(-5px);
-
-    background: white;
-    color: var(--hot-pink);
-
-    box-shadow: 0 5px 12px var(--shadow);
-}
-
-/* ==========================================
-   CABEÇALHO
-========================================== */
-
-.page-heading {
-    position: relative;
-
-    text-align: center;
-
-    padding: 35px 15px 30px;
-    margin-bottom: 35px;
-
-    overflow: hidden;
-
-    background:
-        repeating-linear-gradient(
-            0deg,
-            #fff5f7 0px,
-            #fff5f7 25px,
-            #fce0e9 25px,
-            #fce0e9 50px
-        );
-
-    border: 2px solid white;
-    border-radius: 20px;
-
-    outline: 1px dashed #e58bad;
-    outline-offset: -7px;
-
-    box-shadow: 0 5px 14px rgba(184, 70, 113, .10);
-}
-
-.page-heading::before {
-    content: "♡ ✧ ♡ ✧ ♡ ✧ ♡";
-
-    position: absolute;
-    top: 10px;
-    left: 0;
-
-    width: 100%;
-
-    color: #e98db0;
-
-    font-size: 13px;
-    letter-spacing: 8px;
-}
-
-.page-heading::after {
-    content: "✧";
-
-    position: absolute;
-    right: 25px;
-    bottom: 15px;
-
-    font-size: 35px;
-    color: #eaa0ba;
-
-    animation: sparkle 2s ease-in-out infinite;
-}
-
-@keyframes sparkle {
-    0%, 100% {
-        opacity: .4;
-        transform: scale(.8) rotate(0deg);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.3) rotate(45deg);
-    }
-}
-
-.heading-decoration {
-    color: var(--pink-dark);
-
-    font-size: 22px;
-    letter-spacing: 10px;
-
-    margin-bottom: 12px;
-}
-
-.y2k-decoration {
-    font-size: 27px;
-
-    margin: 12px 0;
-
-    letter-spacing: 8px;
-
-    filter: drop-shadow(0 2px 2px #e9a2bd);
-}
-
-h2 {
-    font-family: 'DM Serif Display', serif;
-
-    color: #c74c7c;
-
-    font-size: 39px;
-    font-weight: 400;
-
-    text-shadow:
-        2px 2px 0 white,
-        3px 4px 0 #f2bdd0;
-
-    letter-spacing: .5px;
-}
-
-.subtitle {
-    color: #c65b86;
-
-    font-size: 11px;
-    font-weight: 900;
-
-    margin-top: 12px;
-
-    letter-spacing: 2px;
-}
-
-.welcome-message {
-    display: inline-block;
-
-    margin-top: 19px;
-    padding: 11px 22px;
-
-    color: white;
-
-    background: linear-gradient(135deg, #ef8db2, #d9548b);
-
-    border: 2px solid white;
-    border-radius: 30px;
-
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: .5px;
-
-    box-shadow:
-        0 4px 0 #bd4778,
-        0 5px 12px rgba(185, 65, 112, .20);
-
-    animation: messageFloat 3s ease-in-out infinite;
-}
-
-@keyframes messageFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4px);
-    }
-}
-
-/* ==========================================
-   TÍTULOS DAS SEÇÕES
-========================================== */
-
-.section-title {
-    font-family: 'Playfair Display', serif;
-
-    font-size: 23px;
-
-    color: #c64d7e;
-
-    margin-bottom: 20px;
-}
-
-.section-title::before {
-    content: "♡ ";
-    color: #e879a5;
-}
-
-.section-title::after {
-    content: " ✧";
-    color: #e879a5;
-}
-
-/* ==========================================
-   FORMULÁRIO
-========================================== */
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 19px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-label {
-    color: #a94c72;
-
-    font-size: 13px;
-    font-weight: 900;
-
-    letter-spacing: .4px;
-}
-
-input,
-select {
-    width: 100%;
-
-    padding: 16px 18px;
-
-    color: #87445e;
-    background: #fff5f8;
-
-    border: 2px solid #f0c1d2;
-    border-radius: 14px;
-
-    outline: none;
-
-    font-family: 'Nunito', sans-serif;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    box-shadow: inset 0 2px 4px rgba(180, 70, 110, .05);
-
-    transition: .25s;
-}
-
-input::placeholder {
-    color: #d49caf;
-    font-weight: 600;
-}
-
-input:hover,
-select:hover {
-    border-color: #e98bb0;
-    background: white;
-}
-
-input:focus,
-select:focus {
-    background: white;
-    border-color: #e65e96;
-
-    box-shadow:
-        0 0 0 4px rgba(230, 94, 150, .14),
-        inset 0 2px 4px rgba(180, 70, 110, .04);
-
-    transform: translateY(-2px);
-}
-
-select {
-    cursor: pointer;
-}
-
-/* ==========================================
-   BOTÃO GLOSSY
-========================================== */
-
-button {
-    position: relative;
-    overflow: hidden;
-
-    width: 100%;
-    padding: 16px;
-
-    color: white;
-
-    background:
-        linear-gradient(
-            180deg,
-            #f7a8c4 0%,
-            #ed79a6 45%,
-            #dc5d91 100%
-        );
-
-    border: 2px solid white;
-    border-radius: 15px;
-
-    outline: 1px solid #d95d91;
-
-    font-family: 'Nunito', sans-serif;
-
-    font-size: 14px;
-    font-weight: 900;
-
-    letter-spacing: 1px;
-    text-transform: uppercase;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 0 #b94778,
-        0 8px 15px rgba(177, 58, 105, .18);
-
-    transition: .25s;
-}
-
-button::before {
-    content: "";
-
-    position: absolute;
-
-    top: 4px;
-    left: 10%;
-
-    width: 80%;
-    height: 35%;
-
-    background: rgba(255,255,255,.23);
-
-    border-radius: 30px;
-}
-
-button:hover {
-    background: linear-gradient(180deg, #f9bad0, #e94f92);
-
-    transform: translateY(-4px);
-
-    box-shadow:
-        0 8px 0 #b94778,
-        0 12px 20px rgba(177, 58, 105, .20);
-}
-
-button:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #b94778;
-}
-
-/* ==========================================
-   DIVISÓRIA
-========================================== */
-
-hr {
-    margin: 38px 0;
-
-    border: none;
-
-    height: 3px;
-
-    background:
-        repeating-linear-gradient(
-            90deg,
-            #e98caf 0px,
-            #e98caf 8px,
-            transparent 8px,
-            transparent 16px
-        );
-
-    opacity: .8;
-}
-
-/* ==========================================
-   LISTA DE USUÁRIOS
-========================================== */
-
-.list-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    flex-wrap: wrap;
-    gap: 10px;
-
-    margin-bottom: 20px;
-}
-
-.list-decoration {
-    color: #d45e91;
-    font-size: 23px;
-}
-
-#listaUsuarios {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-#listaUsuarios .card {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-
-    flex-wrap: wrap;
-    gap: 6px;
-
-    padding: 21px 22px;
-
-    background:
-        linear-gradient(
-            110deg,
-            #ffe3ed,
-            #fff5f7,
-            #fce4ed
-        );
-
-    border: 2px solid white;
-
-    outline: 1px dashed #e9a0ba;
-    outline-offset: -5px;
-
-    border-left: 6px solid #e879a5;
-    border-radius: 16px;
-
-    color: #87445e;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    box-shadow:
-        0 4px 0 #edb3c8,
-        0 6px 12px rgba(172, 70, 110, .09);
-
-    transition: .3s;
-
-    animation: cardEnter .5s ease both;
-}
-
-@keyframes cardEnter {
-    from {
-        opacity: 0;
-        transform: translateX(-15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-#listaUsuarios .card:hover {
-    transform: translateX(7px) scale(1.01);
-
-    background: #ffe8f0;
-    border-left-color: #d34f87;
-
-    box-shadow:
-        0 5px 0 #e7a0bb,
-        0 9px 18px rgba(172, 70, 110, .15);
-}
-
-#listaUsuarios .card::before {
-    content: "🎀";
-
-    font-size: 21px;
-    margin-right: 9px;
-}
-
-#listaUsuarios .card b {
-    color: #c84f80;
-    font-weight: 900;
-}
-
-#listaUsuarios:not(:has(.card)) {
-    padding: 27px;
-
-    background: #fff0f5;
-
-    border: 2px dashed #e98caf;
-    border-radius: 16px;
-
-    text-align: center;
-
-    color: #c45c86;
-
-    font-size: 13px;
-    font-weight: 900;
-}
-
-/* ==========================================
-   RODAPÉ
-========================================== */
-
-.site-footer {
-    text-align: center;
-
-    margin-top: 35px;
-    padding-top: 24px;
-
-    border-top: 2px dashed #e99bb8;
-
-    color: #c45180;
-
-    font-size: 12px;
-    font-weight: 900;
-
-    line-height: 1.9;
-    letter-spacing: .3px;
-}
-
-.site-footer span {
-    color: #d84f89;
-
-    font-family: 'Playfair Display', serif;
-
-    font-size: 15px;
-}
-
-/* ==========================================
-   SELEÇÃO
-========================================== */
-
-::selection {
-    background: #e879a5;
-    color: white;
-}
-
-/* ==========================================
-   RESPONSIVIDADE
-========================================== */
-
-@media (max-width: 600px) {
-
-    body {
-        padding: 55px 15px 30px;
-    }
-
-    body::before {
-        display: none;
-    }
-
-    .container {
-        padding: 30px 21px;
-        border-radius: 22px;
-    }
-
-    .container::before {
-        font-size: 35px;
-        right: 13px;
-        top: -20px;
-    }
-
-    h2 {
-        font-size: 29px;
-    }
-
-    .page-heading {
-        padding: 38px 12px 27px;
-    }
-
-    .subtitle {
-        font-size: 10px;
-        letter-spacing: 1px;
-    }
-
-    .y2k-decoration {
-        font-size: 22px;
-        letter-spacing: 4px;
-    }
-
-    .welcome-message {
-        font-size: 10px;
-        padding: 10px 15px;
-    }
-
-    .section-title {
-        font-size: 20px;
-    }
-
-    .list-heading {
-        align-items: flex-start;
-    }
-
-    #listaUsuarios .card {
-        padding: 17px 14px;
-    }
-
-    .top-decoration::after {
-        font-size: 8px;
-        letter-spacing: 1px;
-        top: 12px;
-    }
-}
-
-/* Acessibilidade */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-}
-
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-bg: #f6c2d6;
+            --pink-light: #fff1f6;
+            --pink: #f3a5c2;
+            --pink-medium: #e77fa8;
+            --pink-dark: #c94f83;
+            --hot-pink: #e94c91;
+            --cream: #fffbea;
+            --white: #ffffff;
+            --text: #85445f;
+            --border: #edb0c7;
+            --shadow: rgba(176, 67, 111, .20);
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 65px 20px 45px;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text);
+            background-color: var(--pink-bg);
+
+            background-image:
+                radial-gradient(circle, #fff 2px, transparent 2.5px),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255,255,255,.20) 0px,
+                    rgba(255,255,255,.20) 2px,
+                    transparent 2px,
+                    transparent 13px
+                ),
+                repeating-linear-gradient(
+                    135deg,
+                    #f8c5d8 0px,
+                    #f8c5d8 18px,
+                    #f2a9c4 18px,
+                    #f2a9c4 36px,
+                    #ffeaf1 36px,
+                    #ffeaf1 54px
+                );
+
+            background-size: 38px 38px, 100% 100%, 110px 110px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "♡ ✧ ♡ ✧ ♡ ✧ ♡";
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 30px;
+            writing-mode: vertical-rl;
+            text-align: center;
+            letter-spacing: 10px;
+            font-size: 17px;
+            color: white;
+            opacity: .8;
+            background: rgba(219, 92, 143, .45);
+            border-right: 2px dashed white;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .top-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 35px;
+            z-index: 20;
+
+            background:
+                radial-gradient(circle, white 3px, transparent 4px)
+                10px 10px / 38px 25px repeat-x,
+                linear-gradient(
+                    90deg,
+                    #d9578c,
+                    #f3a1bf,
+                    #d9578c,
+                    #f3a1bf
+                );
+
+            border-bottom: 3px solid white;
+            box-shadow: 0 3px 12px rgba(166, 57, 105, .2);
+        }
+
+        .top-decoration::after {
+            content: "♡ HOSPITAL SABRI ✧ PINK DREAMS ♡";
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 10px;
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .floating-star {
+            position: fixed;
+            top: -30px;
+            color: white;
+            font-size: 22px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 6;
+            text-shadow: 0 0 8px white;
+            animation: floatingStars 11s linear infinite;
+        }
+
+        .floating-star:nth-of-type(2) {
+            left: 15%;
+            animation-delay: 1s;
+        }
+
+        .floating-star:nth-of-type(3) {
+            left: 40%;
+            animation-delay: 4s;
+        }
+
+        .floating-star:nth-of-type(4) {
+            left: 75%;
+            animation-delay: 2s;
+        }
+
+        .floating-star:nth-of-type(5) {
+            left: 90%;
+            animation-delay: 6s;
+        }
+
+        @keyframes floatingStars {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(.6);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: .9;
+            }
+
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(.7);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 42px;
+
+            background: linear-gradient(
+                145deg,
+                #fffefa 0%,
+                #fff0f5 50%,
+                #fff9f1 100%
+            );
+
+            border: 4px solid white;
+            border-radius: 28px;
+            outline: 2px dashed #e88bb0;
+            outline-offset: -13px;
+
+            box-shadow:
+                0 12px 0 #d9789f,
+                0 18px 35px rgba(147, 51, 91, .20),
+                0 0 0 8px rgba(255,255,255,.35);
+
+            animation: containerEnter .8s ease both;
+        }
+
+        @keyframes containerEnter {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .container::before {
+            content: "🎀";
+            position: absolute;
+            top: -27px;
+            right: 25px;
+            font-size: 47px;
+            filter: drop-shadow(2px 3px 2px rgba(180, 65, 112, .2));
+            animation: bowMove 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bowMove {
+            0%, 100% {
+                transform: rotate(10deg);
+            }
+
+            50% {
+                transform: rotate(-8deg) translateY(-4px);
+            }
+        }
+
+        .container::after {
+            content: "୨୧ ✧ ♡ ✧ ୨୧";
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+            color: var(--pink-dark);
+            letter-spacing: 8px;
+            font-size: 21px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            color: var(--pink-dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 900;
+            background: #ffe2ec;
+            padding: 10px 17px;
+            border: 1px solid #f2a9c4;
+            border-radius: 25px;
+            box-shadow: 0 3px 0 #e89ab7;
+            transition: .25s;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            background: white;
+            color: var(--hot-pink);
+            box-shadow: 0 5px 12px var(--shadow);
+        }
+
+        .admin-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .btn-almoxerifado {
+            width: auto;
+            padding: 12px 20px;
+            font-size: 12px;
+        }
+
+        .page-heading {
+            position: relative;
+            text-align: center;
+            padding: 35px 15px 30px;
+            margin-bottom: 35px;
+            overflow: hidden;
+
+            background: repeating-linear-gradient(
+                0deg,
+                #fff5f7 0px,
+                #fff5f7 25px,
+                #fce0e9 25px,
+                #fce0e9 50px
+            );
+
+            border: 2px solid white;
+            border-radius: 20px;
+            outline: 1px dashed #e58bad;
+            outline-offset: -7px;
+            box-shadow: 0 5px 14px rgba(184, 70, 113, .10);
+        }
+
+        .page-heading::before {
+            content: "♡ ✧ ♡ ✧ ♡ ✧ ♡";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            color: #e98db0;
+            font-size: 13px;
+            letter-spacing: 8px;
+        }
+
+        .page-heading::after {
+            content: "✧";
+            position: absolute;
+            right: 25px;
+            bottom: 15px;
+            font-size: 35px;
+            color: #eaa0ba;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: .4;
+                transform: scale(.8) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3) rotate(45deg);
+            }
+        }
+
+        .heading-decoration {
+            color: var(--pink-dark);
+            font-size: 22px;
+            letter-spacing: 10px;
+            margin-bottom: 12px;
+        }
+
+        .y2k-decoration {
+            font-size: 27px;
+            margin: 12px 0;
+            letter-spacing: 8px;
+            filter: drop-shadow(0 2px 2px #e9a2bd);
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            color: #c74c7c;
+            font-size: 39px;
+            font-weight: 400;
+            text-shadow: 2px 2px 0 white, 3px 4px 0 #f2bdd0;
+            letter-spacing: .5px;
+        }
+
+        .subtitle {
+            color: #c65b86;
+            font-size: 11px;
+            font-weight: 900;
+            margin-top: 12px;
+            letter-spacing: 2px;
+        }
+
+        .welcome-message {
+            display: inline-block;
+            margin-top: 19px;
+            padding: 11px 22px;
+            color: white;
+            background: linear-gradient(135deg, #ef8db2, #d9548b);
+            border: 2px solid white;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .5px;
+            box-shadow: 0 4px 0 #bd4778, 0 5px 12px rgba(185, 65, 112, .20);
+            animation: messageFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes messageFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: #c64d7e;
+            margin-bottom: 20px;
+        }
+
+        .section-title::before {
+            content: "♡ ";
+            color: #e879a5;
+        }
+
+        .section-title::after {
+            content: " ✧";
+            color: #e879a5;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            color: #a94c72;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: .4px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 16px 18px;
+            color: #87445e;
+            background: #fff5f8;
+            border: 2px solid #f0c1d2;
+            border-radius: 14px;
+            outline: none;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: inset 0 2px 4px rgba(180, 70, 110, .05);
+            transition: .25s;
+        }
+
+        input::placeholder {
+            color: #d49caf;
+            font-weight: 600;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #e98bb0;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            background: white;
+            border-color: #e65e96;
+            box-shadow: 0 0 0 4px rgba(230, 94, 150, .14);
+            transform: translateY(-2px);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        button {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 16px;
+            color: white;
+
+            background: linear-gradient(
+                180deg,
+                #f7a8c4 0%,
+                #ed79a6 45%,
+                #dc5d91 100%
+            );
+
+            border: 2px solid white;
+            border-radius: 15px;
+            outline: 1px solid #d95d91;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #b94778, 0 8px 15px rgba(177, 58, 105, .18);
+            transition: .25s;
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 10%;
+            width: 80%;
+            height: 35%;
+            background: rgba(255,255,255,.23);
+            border-radius: 30px;
+            pointer-events: none;
+        }
+
+        button:hover {
+            background: linear-gradient(180deg, #f9bad0, #e94f92);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 0 #b94778, 0 12px 20px rgba(177, 58, 105, .20);
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b94778;
+        }
+
+        button:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        hr {
+            margin: 38px 0;
+            border: none;
+            height: 3px;
+            background: repeating-linear-gradient(
+                90deg,
+                #e98caf 0px,
+                #e98caf 8px,
+                transparent 8px,
+                transparent 16px
+            );
+            opacity: .8;
+        }
+
+        .list-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .list-decoration {
+            color: #d45e91;
+            font-size: 23px;
+        }
+
+        #listaUsuarios {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #listaUsuarios .card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 21px 22px;
+
+            background: linear-gradient(
+                110deg,
+                #ffe3ed,
+                #fff5f7,
+                #fce4ed
+            );
+
+            border: 2px solid white;
+            outline: 1px dashed #e9a0ba;
+            outline-offset: -5px;
+            border-left: 6px solid #e879a5;
+            border-radius: 16px;
+            color: #87445e;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 0 #edb3c8, 0 6px 12px rgba(172, 70, 110, .09);
+            transition: .3s;
+            animation: cardEnter .5s ease both;
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        #listaUsuarios .card:hover {
+            transform: translateX(7px) scale(1.01);
+            background: #ffe8f0;
+            border-left-color: #d34f87;
+            box-shadow: 0 5px 0 #e7a0bb, 0 9px 18px rgba(172, 70, 110, .15);
+        }
+
+        #listaUsuarios .card::before {
+            content: "🎀";
+            font-size: 21px;
+            margin-right: 9px;
+        }
+
+        #listaUsuarios .card b {
+            color: #c84f80;
+            font-weight: 900;
+        }
+
+        .empty-message,
+        .error-message {
+            padding: 27px;
+            background: #fff0f5;
+            border: 2px dashed #e98caf;
+            border-radius: 16px;
+            text-align: center;
+            color: #c45c86;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .error-message {
+            color: #a63f64;
+            background: #fff0f0;
+            border-color: #e5a0a0;
+        }
+
+        .site-footer {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 24px;
+            border-top: 2px dashed #e99bb8;
+            color: #c45180;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1.9;
+            letter-spacing: .3px;
+        }
+
+        .site-footer span {
+            color: #d84f89;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+        }
+
+        ::selection {
+            background: #e879a5;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 55px 15px 30px;
+            }
+
+            body::before {
+                display: none;
+            }
+
+            .container {
+                padding: 30px 21px;
+                border-radius: 22px;
+            }
+
+            .container::before {
+                font-size: 35px;
+                right: 13px;
+                top: -20px;
+            }
+
+            h2 {
+                font-size: 29px;
+            }
+
+            .page-heading {
+                padding: 38px 12px 27px;
+            }
+
+            .subtitle {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .y2k-decoration {
+                font-size: 22px;
+                letter-spacing: 4px;
+            }
+
+            .welcome-message {
+                font-size: 10px;
+                padding: 10px 15px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .list-heading {
+                align-items: flex-start;
+            }
+
+            #listaUsuarios .card {
+                padding: 17px 14px;
+            }
+
+            .top-decoration::after {
+                font-size: 8px;
+                letter-spacing: 1px;
+                top: 12px;
+            }
+
+            .admin-actions {
+                justify-content: center;
+            }
+
+            .btn-almoxerifado {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- BARRA SUPERIOR -->
-
     <div class="top-decoration"></div>
-
-    <!-- ESTRELAS FLUTUANTES -->
 
     <div class="floating-star" style="left: 8%;">✧</div>
     <div class="floating-star">♡</div>
@@ -942,20 +742,20 @@ hr {
     <div class="floating-star">✧</div>
     <div class="floating-star">♡</div>
 
-    <!-- CONTEÚDO PRINCIPAL -->
-
     <div class="container">
-
-     <button type="button" class="btn-almoxerifado" onclick="window.location.href= 'almoxerifado.html' ">
-        📦 Acessar Almoxerifado
-     </button>
-</div>
 
         <a href="index.html" class="back-link">
             ← Voltar para o login
         </a>
 
-        <!-- CABEÇALHO -->
+        <div class="admin-actions">
+            <button
+                type="button"
+                class="btn-almoxerifado"
+                onclick="window.location.href='almoxerifado.html'">
+                📦 Acessar Almoxarifado
+            </button>
+        </div>
 
         <div class="page-heading">
 
@@ -979,23 +779,19 @@ hr {
 
         </div>
 
-        <!-- FORMULÁRIO -->
-
         <h3 class="section-title">Novo usuário</h3>
 
         <form id="FormUsuario">
 
             <div class="form-group">
 
-                <label for="usuario">
-                    Nome de usuário
-                </label>
+                <label for="usuario">Nome de usuário</label>
 
                 <input
                     type="text"
                     id="usuario"
                     placeholder="Digite o nome de usuário"
-                    autocomplete="off"
+                    autocomplete="username"
                     required
                 >
 
@@ -1003,14 +799,13 @@ hr {
 
             <div class="form-group">
 
-                <label for="senha">
-                    Senha
-                </label>
+                <label for="senha">Senha</label>
 
                 <input
                     type="password"
                     id="senha"
                     placeholder="Digite a senha"
+                    autocomplete="new-password"
                     required
                 >
 
@@ -1018,39 +813,26 @@ hr {
 
             <div class="form-group">
 
-                <label for="tipo">
-                    Setor de atuação
-                </label>
+                <label for="tipo">Setor de atuação</label>
 
                 <select id="tipo" required>
 
                     <option value="">Selecione o setor</option>
-
-                    <option value="atendimento">
-                        Atendimento
-                    </option>
-
-                    <option value="triagem">
-                        Triagem
-                    </option>
-
-                    <option value="medico">
-                        Médico
-                    </option>
+                    <option value="atendimento">Atendimento</option>
+                    <option value="triagem">Triagem</option>
+                    <option value="medico">Médico</option>
 
                 </select>
 
             </div>
 
-            <button type="submit">
+            <button type="submit" id="btnCadastrar">
                 🎀 Cadastrar usuário
             </button>
 
         </form>
 
         <hr>
-
-        <!-- LISTA DE USUÁRIOS -->
 
         <div class="list-heading">
 
@@ -1064,9 +846,9 @@ hr {
 
         </div>
 
-        <div id="listaUsuarios"></div>
-
-        <!-- RODAPÉ -->
+        <div id="listaUsuarios">
+            <p class="empty-message">Carregando usuários... ♡</p>
+        </div>
 
         <div class="site-footer">
 
@@ -1080,153 +862,156 @@ hr {
 
     </div>
 
-    <!-- JAVASCRIPT -->
-
     <script>
+        const formulario = document.getElementById("FormUsuario");
+        const listaUsuarios = document.getElementById("listaUsuarios");
+        const btnCadastrar = document.getElementById("btnCadastrar");
 
         // Cadastrar usuário
 
-        document.getElementById("FormUsuario")
-            .addEventListener("submit", function(e) {
+        formulario.addEventListener("submit", async function(e) {
 
             e.preventDefault();
 
             const usuario = document.getElementById("usuario").value.trim();
-
             const senha = document.getElementById("senha").value;
-
             const tipo = document.getElementById("tipo").value;
 
-            fetch("/usuarios", {
+            if (!usuario || !senha || !tipo) {
+                alert("Preencha todos os campos.");
+                return;
+            }
 
-                method: "POST",
+            btnCadastrar.disabled = true;
+            btnCadastrar.textContent = "Cadastrando...";
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+            try {
 
-                body: JSON.stringify({
-                    usuario: usuario,
-                    senha: senha,
-                    tipo: tipo
-                })
+                const response = await fetch("/usuarios", {
 
-            })
+                    method: "POST",
 
-            .then(async response => {
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
-                const data = await response.json();
+                    body: JSON.stringify({
+                        usuario,
+                        senha,
+                        tipo
+                    })
+
+                });
+
+                const data = await response.json().catch(() => ({}));
 
                 if (!response.ok) {
                     throw new Error(
                         data.error ||
                         data.erro ||
-                        "Não foi possível cadastrar."
+                        "Não foi possível cadastrar o usuário."
                     );
                 }
 
-                return data;
-
-            })
-
-            .then(data => {
-
                 alert("Usuário cadastrado com sucesso! ♡");
 
-                document.getElementById("FormUsuario").reset();
+                formulario.reset();
 
-                carregarUsuarios();
+                await carregarUsuarios();
 
-            })
+            } catch (error) {
 
-            .catch(error => {
-
-                console.error("Erro:", error);
+                console.error("Erro ao cadastrar usuário:", error);
 
                 alert("Erro ao cadastrar usuário: " + error.message);
 
-            });
+            } finally {
+
+                btnCadastrar.disabled = false;
+                btnCadastrar.textContent = "🎀 Cadastrar usuário";
+
+            }
 
         });
 
 
         // Listar usuários cadastrados
 
-        function carregarUsuarios() {
+        async function carregarUsuarios() {
 
-            fetch("/usuarios")
+            listaUsuarios.innerHTML = '<p class="empty-message">Carregando usuários... ♡</p>';
 
-                .then(response => {
+            try {
 
-                    if (!response.ok) {
-                        throw new Error("Erro ao buscar usuários.");
-                    }
+                const response = await fetch("/usuarios");
 
-                    return response.json();
+                if (!response.ok) {
+                    throw new Error("Erro ao buscar usuários.");
+                }
 
-                })
+                const dados = await response.json();
 
-                .then(usuarios => {
+                // Aceita tanto uma lista direta quanto { usuarios: [...] }
 
-                    const div = document.getElementById("listaUsuarios");
+                const usuarios = Array.isArray(dados)
+                    ? dados
+                    : dados.usuarios;
 
-                    div.innerHTML = "";
+                if (!Array.isArray(usuarios)) {
+                    throw new Error("A API não retornou uma lista válida de usuários.");
+                }
 
-                    if (!Array.isArray(usuarios) || usuarios.length === 0) {
+                listaUsuarios.innerHTML = "";
 
-                        div.textContent = "Nenhum usuário cadastrado. ♡";
+                if (usuarios.length === 0) {
 
-                        return;
+                    listaUsuarios.innerHTML =
+                        '<p class="empty-message">Nenhum usuário cadastrado. ♡</p>';
 
-                    }
+                    return;
 
-                    usuarios.forEach(u => {
+                }
 
-                        const card = document.createElement("div");
+                usuarios.forEach(u => {
 
-                        card.className = "card";
+                    const card = document.createElement("div");
+                    card.className = "card";
 
-                        const nome = document.createElement("b");
+                    const nome = document.createElement("b");
+                    nome.textContent = "Usuário: ";
 
-                        nome.textContent = "Usuário: ";
+                    const nomeValor = document.createTextNode(u.usuario || "");
 
-                        const setor = document.createElement("b");
+                    const setor = document.createElement("b");
+                    setor.textContent = " | Setor: ";
 
-                        setor.textContent = " | Setor: ";
+                    const setorValor = document.createTextNode(u.tipo || "");
 
-                        card.append(
+                    card.append(
+                        nome,
+                        nomeValor,
+                        setor,
+                        setorValor
+                    );
 
-                            nome,
-
-                            document.createTextNode(u.usuario || ""),
-
-                            setor,
-
-                            document.createTextNode(u.tipo || "")
-
-                        );
-
-                        div.appendChild(card);
-
-                    });
-
-                })
-
-                .catch(error => {
-
-                    console.error("Erro ao carregar usuários:", error);
-
-                    document.getElementById("listaUsuarios").textContent =
-                        "Não foi possível carregar os usuários.";
+                    listaUsuarios.appendChild(card);
 
                 });
+
+            } catch (error) {
+
+                console.error("Erro ao carregar usuários:", error);
+
+                listaUsuarios.innerHTML =
+                    '<p class="error-message">Não foi possível carregar os usuários. Verifique se o servidor está funcionando.</p>';
+
+            }
 
         }
 
         // Carregar usuários ao abrir a página
 
         carregarUsuarios();
-
     </script>
 
 </body>

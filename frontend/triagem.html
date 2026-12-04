@@ -23,13 +23,8 @@
             --texto: #80596a;
             --borda: #efd1dd;
 
-            --vermelho: #b83e54;
             --vermelho-claro: #f9dfe3;
-
-            --amarelo: #a77b28;
             --amarelo-claro: #fff1cc;
-
-            --verde: #477a57;
             --verde-claro: #e4f1e5;
         }
 
@@ -54,15 +49,13 @@
             background-attachment: fixed;
         }
 
-        /* DECORAÇÃO SUPERIOR */
-
         body::before {
             content: "♡  ✧  ୨୧  ✧  ♡";
             display: block;
             padding: 13px;
             text-align: center;
-
             color: white;
+
             background: repeating-linear-gradient(
                 90deg,
                 #e8a8c1 0px,
@@ -76,7 +69,17 @@
             letter-spacing: 9px;
         }
 
-        /* CABEÇALHO */
+        button {
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
 
         .cabecalho-triagem {
             width: min(92%, 1000px);
@@ -95,7 +98,7 @@
             outline-offset: -8px;
             border-radius: 22px;
 
-            box-shadow: 0 10px 28px rgba(157, 62, 91, 0.10);
+            box-shadow: 0 10px 28px rgba(157, 62, 91, .10);
 
             position: relative;
             overflow: hidden;
@@ -107,27 +110,14 @@
             position: absolute;
             right: 190px;
             top: -13px;
-
             font-size: 65px;
             color: var(--rosa);
             opacity: .15;
-            transform: rotate(15deg);
-        }
-
-        .cabecalho-triagem::after {
-            content: "♡  ✧  ♡";
-            position: absolute;
-            bottom: 9px;
-            right: 22px;
-
-            color: var(--rosa);
-            letter-spacing: 6px;
-            opacity: .65;
+            pointer-events: none;
         }
 
         .cabecalho-triagem h2 {
             margin: 0;
-
             color: var(--vinho);
             font-family: 'Playfair Display', serif;
             font-size: 29px;
@@ -135,44 +125,28 @@
 
         .identificacao-hospital {
             margin: 9px 0 0;
-
             color: var(--rosa-escuro);
             font-size: 11px;
             font-weight: 800;
             letter-spacing: 2px;
         }
 
-        /* BOTÕES */
-
-        button {
-            font-family: 'DM Sans', sans-serif;
-            cursor: pointer;
-            transition: .2s;
-        }
-
         .btn-abrir-tv {
             padding: 12px 20px;
-
             background: linear-gradient(135deg, #d98eaa, #bd6f91);
             color: white;
-
             border: 1px solid white;
             border-radius: 12px;
-
             font-size: 13px;
             font-weight: 800;
-
             box-shadow: 0 4px 0 #a85d7b;
             position: relative;
             z-index: 1;
         }
 
-        .btn-abrir-tv:hover {
-            background: #bd6f91;
+        .btn-abrir-tv:hover:not(:disabled) {
             transform: translateY(-2px);
         }
-
-        /* FILA DE PACIENTES */
 
         .pacientes-fila {
             width: min(92%, 1000px);
@@ -185,20 +159,9 @@
             outline-offset: -8px;
             border-radius: 22px;
 
-            box-shadow: 0 10px 28px rgba(157, 62, 91, 0.10);
-
+            box-shadow: 0 10px 28px rgba(157, 62, 91, .10);
             position: relative;
             animation: aparecer .7s ease;
-        }
-
-        .pacientes-fila::before {
-            content: "♡";
-            position: absolute;
-            top: 12px;
-            right: 22px;
-
-            font-size: 28px;
-            color: var(--rosa);
         }
 
         .pacientes-fila h3 {
@@ -210,6 +173,7 @@
             font-size: 23px;
 
             border-bottom: 1px dashed var(--rosa);
+
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -227,17 +191,13 @@
         #fila-pacientes > p {
             padding: 17px;
             text-align: center;
-
             color: var(--vinho);
             background: var(--rosa-claro);
             border: 1px dashed var(--rosa);
             border-radius: 12px;
-
             font-size: 13px;
             font-weight: 700;
         }
-
-        /* ITENS DA FILA */
 
         .fila-item {
             display: flex;
@@ -252,7 +212,6 @@
             background: #fff2f6;
             border: 1px solid var(--borda);
             border-left: 5px solid var(--rosa);
-
             border-radius: 14px;
             transition: .2s;
         }
@@ -281,60 +240,42 @@
 
         .btn-tv {
             padding: 10px 16px;
-
             background: var(--rosa-escuro);
             color: white;
-
             border: none;
             border-radius: 10px;
-
             font-size: 12px;
             font-weight: 800;
-
             box-shadow: 0 3px 0 #a85d7b;
         }
 
-        .btn-tv:hover {
+        .btn-tv:hover:not(:disabled) {
             background: #a85d7b;
             transform: translateY(-2px);
-        }
-
-        .btn-tv:disabled {
-            opacity: .6;
-            cursor: not-allowed;
-            transform: none;
         }
 
         .pacientes-fila > button {
             margin-top: 8px;
             padding: 11px 18px;
-
             background: #b58eaf;
             color: white;
-
             border: none;
             border-radius: 10px;
-
             font-weight: 800;
             box-shadow: 0 3px 0 #94708f;
         }
 
-        .pacientes-fila > button:hover {
+        .pacientes-fila > button:hover:not(:disabled) {
             background: #a17a9b;
             transform: translateY(-2px);
         }
 
-        /* DIVISÓRIA */
-
         hr {
             width: min(90%, 900px);
             margin: 30px auto;
-
             border: none;
             border-top: 2px dashed var(--rosa);
         }
-
-        /* FORMULÁRIO */
 
         main.container {
             width: min(92%, 600px);
@@ -359,10 +300,10 @@
             position: absolute;
             right: 19px;
             top: 10px;
-
             font-size: 40px;
             color: var(--rosa);
             opacity: .35;
+            pointer-events: none;
         }
 
         main.container h2 {
@@ -370,17 +311,14 @@
             font-family: 'Playfair Display', serif;
             font-size: 25px;
             text-align: center;
-
             padding-bottom: 17px;
             margin-top: 0;
-
             border-bottom: 1px dashed var(--rosa);
         }
 
         main.container label {
             display: block;
             margin: 17px 0 7px;
-
             color: var(--vinho);
             font-size: 13px;
             font-weight: 800;
@@ -400,7 +338,6 @@
 
             font-family: 'DM Sans', sans-serif;
             font-size: 14px;
-
             outline: none;
             transition: .2s;
         }
@@ -422,16 +359,14 @@
             cursor: pointer;
         }
 
-        /* RESULTADO DA CLASSIFICAÇÃO */
-
         #resultado {
             margin: 15px 0;
             padding: 12px;
-
             border-radius: 10px;
             font-weight: 800;
             text-align: center;
             font-size: 13px;
+            line-height: 1.5;
         }
 
         #resultado:empty {
@@ -456,11 +391,11 @@
             border: 1px solid #a9d0b0;
         }
 
-        .erro {
+        #resultado.erro {
             color: #a32335;
+            background: #fce6e9;
+            border: 1px solid #e9a0a8;
         }
-
-        /* SALVAR */
 
         #btnSalvar {
             width: 100%;
@@ -480,19 +415,10 @@
             box-shadow: 0 5px 0 #a85d7b;
         }
 
-        #btnSalvar:hover {
+        #btnSalvar:hover:not(:disabled) {
             background: #bd6f91;
             transform: translateY(-2px);
-            box-shadow: 0 5px 0 #8f4e6c;
         }
-
-        #btnSalvar:disabled {
-            opacity: .6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        /* RODAPÉ */
 
         .rodape-triagem {
             text-align: center;
@@ -502,8 +428,6 @@
             font-weight: 700;
             letter-spacing: .5px;
         }
-
-        /* ANIMAÇÕES */
 
         @keyframes aparecer {
             from {
@@ -595,7 +519,10 @@
             <p>Carregando pacientes...</p>
         </div>
 
-        <button type="button" onclick="carregarPacientes()">
+        <button
+            type="button"
+            id="btnAtualizar"
+            onclick="carregarPacientes(true)">
             ♡ Atualizar lista
         </button>
 
@@ -608,9 +535,15 @@
         <h2>🩺 Registrar Triagem</h2>
 
         <label for="nome">Nome do paciente:</label>
-        <input id="nome" placeholder="Nome" required>
+        <input
+            id="nome"
+            type="text"
+            placeholder="Nome do paciente"
+            maxlength="150"
+            required>
 
         <label for="sintoma">Sintoma principal:</label>
+
         <select id="sintoma" required>
             <option value="">Selecione</option>
             <option value="dor_leve">Dor leve</option>
@@ -629,6 +562,7 @@
         </select>
 
         <label for="temp">Temperatura (°C):</label>
+
         <input
             id="temp"
             type="number"
@@ -639,14 +573,26 @@
             required>
 
         <label for="alergia">Alergias:</label>
-        <input id="alergia" placeholder="Alergias ou nenhuma">
+
+        <input
+            id="alergia"
+            type="text"
+            placeholder="Alergias ou nenhuma"
+            maxlength="300">
 
         <label for="observacao">Observações:</label>
-        <textarea id="observacao" placeholder="Observações"></textarea>
+
+        <textarea
+            id="observacao"
+            placeholder="Observações"
+            maxlength="1000"></textarea>
 
         <div id="resultado" role="status" aria-live="polite"></div>
 
-        <button type="button" id="btnSalvar" onclick="salvar()">
+        <button
+            type="button"
+            id="btnSalvar"
+            onclick="salvar()">
             🎀 Salvar Triagem ♡
         </button>
 
@@ -657,6 +603,27 @@
     </main>
 
     <script>
+        const API_URL = "";
+
+        let salvandoTriagem = false;
+        let carregandoPacientes = false;
+        let chamandoPaciente = false;
+
+        let intervaloPacientes = null;
+
+        const campoNome = document.getElementById("nome");
+        const campoSintoma = document.getElementById("sintoma");
+        const campoTemperatura = document.getElementById("temp");
+        const campoAlergia = document.getElementById("alergia");
+        const campoObservacao = document.getElementById("observacao");
+
+        const resultado = document.getElementById("resultado");
+        const botaoSalvar = document.getElementById("btnSalvar");
+        const botaoAtualizar = document.getElementById("btnAtualizar");
+        const divFila = document.getElementById("fila-pacientes");
+
+        // CLASSIFICAÇÃO DO PROJETO
+
         function classificarRisco(sintoma, temperatura) {
             const vermelhos = [
                 "infarto",
@@ -673,123 +640,214 @@
                 "falta_ar_moderada"
             ];
 
-            if (temperatura >= 39 || vermelhos.includes(sintoma)) {
+            if (
+                temperatura >= 39 ||
+                vermelhos.includes(sintoma)
+            ) {
                 return "vermelho";
             }
 
-            if (temperatura >= 38 || amarelos.includes(sintoma)) {
+            if (
+                temperatura >= 38 ||
+                amarelos.includes(sintoma)
+            ) {
                 return "amarelo";
             }
 
             return "verde";
         }
 
+        // LER RESPOSTA DO SERVIDOR
+
+        async function lerResposta(resposta) {
+            const texto = await resposta.text();
+
+            let dados = {};
+
+            try {
+                dados = texto ? JSON.parse(texto) : {};
+            } catch {
+                throw new Error(
+                    "O servidor retornou uma resposta inválida."
+                );
+            }
+
+            if (!resposta.ok) {
+                throw new Error(
+                    dados.detalhe ||
+                    dados.erro ||
+                    dados.error ||
+                    dados.mensagem ||
+                    "Erro na comunicação com o servidor."
+                );
+            }
+
+            return dados;
+        }
+
+        // EXIBIR RESULTADO
+
+        function mostrarResultado(texto, tipo = "") {
+            resultado.textContent = texto;
+            resultado.className = tipo;
+        }
+
+        // SALVAR TRIAGEM
+
         async function salvar() {
-            const nome = document.getElementById("nome").value.trim();
-            const sintoma = document.getElementById("sintoma").value;
-            const temperaturaTexto = document.getElementById("temp").value;
-            const alergia = document.getElementById("alergia").value.trim();
-            const observacao = document.getElementById("observacao").value.trim();
+            if (salvandoTriagem) {
+                return;
+            }
 
-            const resultado = document.getElementById("resultado");
-            const botao = document.getElementById("btnSalvar");
+            const nome = campoNome.value.trim();
+            const sintoma = campoSintoma.value;
+            const temperaturaTexto = campoTemperatura.value;
+            const alergia = campoAlergia.value.trim();
+            const observacao = campoObservacao.value.trim();
 
-            resultado.textContent = "";
-            resultado.className = "";
+            mostrarResultado("");
 
             if (!nome || !sintoma || temperaturaTexto === "") {
-                alert("Preencha o nome, o sintoma e a temperatura.");
+                mostrarResultado(
+                    "Preencha o nome, o sintoma e a temperatura.",
+                    "erro"
+                );
                 return;
             }
 
             const temperatura = Number(temperaturaTexto);
 
-            if (!Number.isFinite(temperatura) || temperatura < 25 || temperatura > 45) {
-                alert("Informe uma temperatura válida.");
+            if (
+                !Number.isFinite(temperatura) ||
+                temperatura < 25 ||
+                temperatura > 45
+            ) {
+                mostrarResultado(
+                    "Informe uma temperatura válida.",
+                    "erro"
+                );
+                campoTemperatura.focus();
                 return;
             }
 
-            const risco = classificarRisco(sintoma, temperatura);
+            const risco = classificarRisco(
+                sintoma,
+                temperatura
+            );
 
-            botao.disabled = true;
-            botao.textContent = "Salvando...";
+            const dadosTriagem = {
+                nome,
+                sintoma,
+                temperatura,
+                alergia: alergia || "Nenhuma",
+                observacao,
+                risco
+            };
+
+            salvandoTriagem = true;
+            botaoSalvar.disabled = true;
+            botaoSalvar.textContent = "Salvando...";
 
             try {
-                const resposta = await fetch("/triagem", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        nome,
-                        sintoma,
-                        temperatura,
-                        alergia: alergia || "Nenhuma",
-                        observacao,
-                        risco
-                    })
-                });
+                const resposta = await fetch(
+                    API_URL + "/triagem",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(dadosTriagem)
+                    }
+                );
 
-                const data = await resposta.json();
+                const data = await lerResposta(resposta);
 
-                if (!resposta.ok) {
-                    throw new Error(
-                        data.erro || data.mensagem || "Não foi possível salvar a triagem."
-                    );
-                }
+                mostrarResultado(
+                    data.mensagem ||
+                    "Triagem cadastrada com sucesso! Classificação: " +
+                    risco.toUpperCase(),
+                    risco
+                );
 
-                resultado.className = risco;
-                resultado.textContent =
-                    "Classificação registrada: " + risco.toUpperCase();
+                campoNome.value = "";
+                campoSintoma.value = "";
+                campoTemperatura.value = "";
+                campoAlergia.value = "";
+                campoObservacao.value = "";
 
-                alert("Triagem salva com sucesso!");
-
-                document.getElementById("nome").value = "";
-                document.getElementById("sintoma").value = "";
-                document.getElementById("temp").value = "";
-                document.getElementById("alergia").value = "";
-                document.getElementById("observacao").value = "";
-
-                await carregarPacientes();
+                await carregarPacientes(true);
 
             } catch (erro) {
                 console.error("Erro ao salvar triagem:", erro);
-                resultado.className = "erro";
-                resultado.textContent =
-                    erro.message || "Erro ao salvar a triagem.";
+
+                mostrarResultado(
+                    erro.message || "Erro ao salvar triagem.",
+                    "erro"
+                );
+
             } finally {
-                botao.disabled = false;
-                botao.textContent = "🎀 Salvar Triagem ♡";
+                salvandoTriagem = false;
+                botaoSalvar.disabled = false;
+                botaoSalvar.textContent = "🎀 Salvar Triagem ♡";
             }
         }
 
-        async function carregarPacientes() {
-            const div = document.getElementById("fila-pacientes");
-            div.textContent = "Carregando pacientes...";
+        // CARREGAR PACIENTES DO ATENDIMENTO
+
+        async function carregarPacientes(forcar = false) {
+            if (carregandoPacientes && !forcar) {
+                return;
+            }
+
+            if (carregandoPacientes) {
+                return;
+            }
+
+            carregandoPacientes = true;
+            botaoAtualizar.disabled = true;
+
+            if (!divFila.children.length) {
+                divFila.replaceChildren();
+
+                const carregando = document.createElement("p");
+                carregando.textContent = "Carregando pacientes...";
+                divFila.appendChild(carregando);
+            }
 
             try {
-                const resposta = await fetch("/pacientes");
-
-                if (!resposta.ok) {
-                    throw new Error("Não foi possível carregar os pacientes.");
-                }
-
-                const pacientes = await resposta.json();
-
-                if (!Array.isArray(pacientes)) {
-                    throw new Error("A lista de pacientes retornada é inválida.");
-                }
-
-                const fila = pacientes.filter(
-                    paciente => paciente.status === "triagem"
+                const resposta = await fetch(
+                    API_URL + "/pacientes",
+                    {
+                        cache: "no-store"
+                    }
                 );
 
-                div.replaceChildren();
+                const pacientes = await lerResposta(resposta);
+
+                const lista = Array.isArray(pacientes)
+                    ? pacientes
+                    : pacientes.pacientes;
+
+                if (!Array.isArray(lista)) {
+                    throw new Error(
+                        "O servidor não retornou uma lista válida de pacientes."
+                    );
+                }
+
+                const fila = lista.filter(paciente => {
+                    return String(paciente.status || "")
+                        .trim()
+                        .toLowerCase() === "triagem";
+                });
+
+                divFila.replaceChildren();
 
                 if (fila.length === 0) {
                     const aviso = document.createElement("p");
-                    aviso.textContent = "Nenhum paciente aguardando triagem.";
-                    div.appendChild(aviso);
+                    aviso.textContent =
+                        "Nenhum paciente aguardando triagem.";
+
+                    divFila.appendChild(aviso);
                     return;
                 }
 
@@ -800,9 +858,11 @@
                     const informacoes = document.createElement("div");
 
                     const nome = document.createElement("strong");
-                    nome.textContent = paciente.nome || "Nome não informado";
+                    nome.textContent =
+                        paciente.nome || "Nome não informado";
 
                     const detalhes = document.createElement("small");
+
                     detalhes.textContent =
                         "CPF: " + (paciente.cpf || "-") +
                         " | Tipo: " + (paciente.tipo || "-");
@@ -814,78 +874,103 @@
                     );
 
                     const botao = document.createElement("button");
+
                     botao.type = "button";
                     botao.className = "btn-tv";
                     botao.textContent = "📺 Chamar na TV";
 
-                    botao.addEventListener("click", () => {
+                    botao.addEventListener("click", function() {
                         chamarNaTV(paciente.nome, botao);
                     });
 
                     item.append(informacoes, botao);
-                    div.appendChild(item);
+                    divFila.appendChild(item);
                 });
 
             } catch (erro) {
                 console.error("Erro ao carregar pacientes:", erro);
 
-                div.replaceChildren();
+                divFila.replaceChildren();
 
                 const aviso = document.createElement("p");
-                aviso.className = "erro";
-                aviso.textContent =
-                    "Erro ao carregar pacientes. Verifique se a rota /pacientes existe no servidor.";
+                aviso.textContent = erro.message;
 
-                div.appendChild(aviso);
+                divFila.appendChild(aviso);
+
+            } finally {
+                carregandoPacientes = false;
+                botaoAtualizar.disabled = false;
             }
         }
 
+        // CHAMAR PACIENTE NA TV
+
         async function chamarNaTV(nome, botao) {
-            if (!nome) {
-                alert("O nome do paciente não foi encontrado.");
+            if (chamandoPaciente) {
                 return;
             }
 
+            if (!nome) {
+                alert("Nome do paciente não encontrado.");
+                return;
+            }
+
+            const textoOriginal = botao.textContent;
+
+            chamandoPaciente = true;
             botao.disabled = true;
+            botao.textContent = "Chamando...";
 
             try {
-                const resposta = await fetch("/tv/chamar", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        localTipo: "GUICHÊ",
-                        localNumero: "01",
-                        paciente: nome
-                    })
-                });
+                const resposta = await fetch(
+                    API_URL + "/tv/chamar",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            paciente: nome,
+                            localTipo: "GUICHÊ",
+                            localNumero: "01"
+                        })
+                    }
+                );
 
-                const data = await resposta.json();
+                const data = await lerResposta(resposta);
 
-                if (!resposta.ok) {
-                    throw new Error(
-                        data.erro || data.mensagem || "Não foi possível chamar o paciente."
-                    );
-                }
-
-                alert(nome + " foi chamado na TV para o Guichê 01!");
+                alert(
+                    data.mensagem ||
+                    nome + " foi chamado na TV para o Guichê 01!"
+                );
 
             } catch (erro) {
                 console.error("Erro ao chamar paciente:", erro);
-                alert(
-                    erro.message ||
-                    "Erro ao chamar na TV. Verifique a rota /tv/chamar no servidor."
-                );
+                alert(erro.message || "Erro ao chamar paciente.");
+
             } finally {
+                chamandoPaciente = false;
                 botao.disabled = false;
+                botao.textContent = textoOriginal;
             }
         }
 
-        carregarPacientes();
+        // INICIALIZAÇÃO
 
-        // Atualiza a fila a cada 10 segundos.
-        setInterval(carregarPacientes, 10000);
+        document.addEventListener("DOMContentLoaded", function() {
+            carregarPacientes();
+
+            intervaloPacientes = setInterval(function() {
+                carregarPacientes();
+            }, 10000);
+        });
+
+        window.addEventListener("beforeunload", function() {
+            if (intervaloPacientes) {
+                clearInterval(intervaloPacientes);
+            }
+        });
+
     </script>
 
 </body>

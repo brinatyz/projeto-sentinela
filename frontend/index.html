@@ -36,19 +36,14 @@
             flex-direction: column;
             padding: 45px 20px;
             overflow-x: hidden;
-
             font-family: 'Nunito', sans-serif;
-
             background-color: var(--pink-bg);
             background-image:
                 radial-gradient(#fff 1.5px, transparent 1.5px),
                 radial-gradient(#e8b4c7 1px, transparent 1px);
-
             background-size: 32px 32px, 55px 55px;
             background-position: 0 0, 15px 20px;
         }
-
-        /* DETALHES DECORATIVOS */
 
         .sparkle {
             position: fixed;
@@ -96,8 +91,6 @@
             }
         }
 
-        /* LOGO */
-
         .logo-area {
             display: flex;
             justify-content: center;
@@ -133,34 +126,26 @@
             font-size: 25px;
         }
 
-        /* CARTÃO */
-
         .container {
             width: 100%;
             max-width: 430px;
             padding: 43px 38px;
-
             background: linear-gradient(
                 145deg,
                 #fffdfb,
                 #fff0f5,
                 #fff9fb
             );
-
             border: 3px solid white;
             outline: 2px dashed var(--pink-medium);
             outline-offset: -11px;
-
             border-radius: 27px;
-
             box-shadow:
                 0 15px 40px rgba(155, 85, 113, .16),
                 0 0 0 8px rgba(255, 255, 255, .35);
-
             text-align: center;
             position: relative;
             z-index: 2;
-
             animation: cardAppear .8s ease;
         }
 
@@ -206,8 +191,6 @@
             }
         }
 
-        /* TÍTULOS */
-
         .decoration {
             color: var(--pink-dark);
             font-size: 23px;
@@ -237,20 +220,15 @@
             display: inline-block;
             padding: 9px 17px;
             margin-bottom: 25px;
-
             background: #ffe5ee;
             border: 1px solid #f3c1d3;
             border-radius: 25px;
-
             color: var(--wine);
             font-size: 11px;
             font-weight: 900;
             letter-spacing: .5px;
-
             box-shadow: 0 3px 0 #f1cad8;
         }
-
-        /* CAMPOS */
 
         .input-group {
             text-align: left;
@@ -268,18 +246,14 @@
         input {
             width: 100%;
             padding: 15px 16px;
-
             border: 1.5px solid #edc2d1;
             border-radius: 13px;
-
             background: #fff5f8;
             outline: none;
-
             color: var(--text);
             font-family: 'Nunito', sans-serif;
             font-size: 14px;
             font-weight: 700;
-
             transition: .25s;
         }
 
@@ -295,43 +269,56 @@
             transform: translateY(-2px);
         }
 
-        /* BOTÃO */
-
         button {
             width: 100%;
             margin-top: 10px;
             padding: 16px;
-
             border: 2px solid #c96d91;
             border-radius: 14px;
-
             background: linear-gradient(135deg, #e99ab8, #cf7196);
             color: white;
-
             font-family: 'Nunito', sans-serif;
             font-size: 14px;
             font-weight: 900;
             letter-spacing: 1px;
             text-transform: uppercase;
-
             cursor: pointer;
-
             box-shadow: 0 5px 0 #ad587c;
             transition: .25s;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background: linear-gradient(135deg, #d982a5, #b85f85);
             box-shadow: 0 7px 0 #9e4d70;
             transform: translateY(-3px);
         }
 
-        button:active {
+        button:active:not(:disabled) {
             transform: translateY(2px);
             box-shadow: none;
         }
 
-        /* RODAPÉ */
+        button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        #mensagem {
+            min-height: 20px;
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #mensagem.erro {
+            color: #b44461;
+        }
+
+        #mensagem.sucesso {
+            color: #52805d;
+        }
 
         .footer {
             margin-top: 27px;
@@ -361,8 +348,6 @@
             background: var(--pink-medium);
             color: white;
         }
-
-        /* RESPONSIVIDADE */
 
         @media (max-width: 480px) {
             body {
@@ -406,7 +391,11 @@
     <div class="sparkle">✧</div>
 
     <div class="logo-area">
-        <img src="img/hospitallogo.png" alt="Logo do Hospital Sabri">
+        <img
+            src="img/hospitallogo.png"
+            alt="Logo do Hospital Sabri"
+            onerror="this.style.display='none'"
+        >
     </div>
 
     <div class="container">
@@ -421,27 +410,41 @@
             ✨ Bem-vindo(a)! Seu cuidado começa aqui. ✨
         </div>
 
-        <div class="input-group">
-            <label for="usuario">Usuário</label>
+        <form id="formLogin">
 
-            <input
-                id="usuario"
-                type="text"
-                placeholder="Digite seu usuário"
-                autocomplete="username">
-        </div>
+            <div class="input-group">
+                <label for="usuario">Usuário</label>
 
-        <div class="input-group">
-            <label for="senha">Senha</label>
+                <input
+                    id="usuario"
+                    name="usuario"
+                    type="text"
+                    placeholder="Digite seu usuário"
+                    autocomplete="username"
+                    required
+                >
+            </div>
 
-            <input
-                id="senha"
-                type="password"
-                placeholder="Digite sua senha"
-                autocomplete="current-password">
-        </div>
+            <div class="input-group">
+                <label for="senha">Senha</label>
 
-        <button onclick="login()">♡ Entrar no sistema</button>
+                <input
+                    id="senha"
+                    name="senha"
+                    type="password"
+                    placeholder="Digite sua senha"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="btnEntrar">
+                ♡ Entrar no sistema
+            </button>
+
+        </form>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
 
     </div>
 
@@ -454,77 +457,127 @@
     </div>
 
     <script>
-        function login() {
+        const formLogin = document.getElementById("formLogin");
+        const campoUsuario = document.getElementById("usuario");
+        const campoSenha = document.getElementById("senha");
+        const btnEntrar = document.getElementById("btnEntrar");
+        const mensagem = document.getElementById("mensagem");
 
-            fetch("/login", {
+        let fazendoLogin = false;
 
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    usuario: document.getElementById("usuario").value,
-                    senha: document.getElementById("senha").value
-                })
-
-            })
-
-            .then(async r => {
-
-                const data = await r.json();
-
-                if (!r.ok) {
-                    throw new Error(data.error || data.erro || "Usuário ou senha incorretos.");
-                }
-
-                return data;
-
-            })
-
-            .then(data => {
-
-                if (data.tipo === "triagem") {
-
-                    location.href = "triagem.html";
-
-                } else if (data.tipo === "medico") {
-
-                    location.href = "medico.html";
-
-                } else if (data.tipo === "atendimento") {
-
-                    location.href = "atendimento.html";
-
-                } else {
-
-                    alert("Tipo de usuário não reconhecido.");
-
-                }
-
-            })
-
-            .catch(error => {
-
-                alert(error.message);
-
-            });
-
+        function mostrarMensagem(texto, tipo = "") {
+            mensagem.textContent = texto;
+            mensagem.className = tipo;
         }
+
+        function normalizarTipo(tipo) {
+            return String(tipo || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim()
+                .toLowerCase();
+        }
+
+        function redirecionarUsuario(tipo) {
+            const tipoUsuario = normalizarTipo(tipo);
+
+            const paginas = {
+                "triagem": "triagem.html",
+                "medico": "medico.html",
+                "atendimento": "atendimento.html"
+            };
+
+            if (paginas[tipoUsuario]) {
+                window.location.href = paginas[tipoUsuario];
+                return;
+            }
+
+            throw new Error("Tipo de usuário não reconhecido pelo sistema.");
+        }
+
+        formLogin.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            if (fazendoLogin) {
+                return;
+            }
+
+            const usuario = campoUsuario.value.trim();
+            const senha = campoSenha.value;
+
+            if (!usuario || !senha) {
+                mostrarMensagem("Preencha o usuário e a senha.", "erro");
+                return;
+            }
+
+            fazendoLogin = true;
+            btnEntrar.disabled = true;
+            btnEntrar.textContent = "ENTRANDO... ♡";
+
+            mostrarMensagem("Verificando seus dados...");
+
+            try {
+                const resposta = await fetch("/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        usuario: usuario,
+                        senha: senha
+                    })
+                });
+
+                let data;
+
+                try {
+                    data = await resposta.json();
+                } catch {
+                    throw new Error("O servidor retornou uma resposta inválida.");
+                }
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        data.error ||
+                        data.erro ||
+                        data.mensagem ||
+                        "Usuário ou senha incorretos."
+                    );
+                }
+
+                if (!data || !data.tipo) {
+                    throw new Error("O servidor não informou o tipo de usuário.");
+                }
+
+                mostrarMensagem("Login realizado! Redirecionando... ♡", "sucesso");
+
+                redirecionarUsuario(data.tipo);
+
+            } catch (error) {
+                console.error("Erro no login:", error);
+
+                mostrarMensagem(
+                    error.message || "Não foi possível entrar. Verifique o servidor.",
+                    "erro"
+                );
+
+                fazendoLogin = false;
+                btnEntrar.disabled = false;
+                btnEntrar.textContent = "♡ Entrar no sistema";
+            }
+        });
 
         // Atalho de administração
 
-        window.addEventListener("keydown", function(e) {
-
-            if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") {
-
-                e.preventDefault();
-
+        window.addEventListener("keydown", function(event) {
+            if (
+                event.ctrlKey &&
+                event.altKey &&
+                event.key.toLowerCase() === "a"
+            ) {
+                event.preventDefault();
                 window.location.href = "admin.html";
-
             }
-
         });
     </script>
 

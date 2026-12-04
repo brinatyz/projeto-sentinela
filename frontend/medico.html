@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -55,8 +56,6 @@
             background-attachment: fixed;
         }
 
-        /* DECORAÇÕES DO FUNDO */
-
         body::before {
             content: "♡";
             position: fixed;
@@ -103,14 +102,12 @@
             }
         }
 
-        /* DECORAÇÃO SUPERIOR */
-
         .top-decoration {
             max-width: 1050px;
             margin: 0 auto;
             padding: 13px;
-
             text-align: center;
+
             background: repeating-linear-gradient(
                 90deg,
                 #e8a8c1 0px,
@@ -129,8 +126,6 @@
 
             box-shadow: var(--shadow);
         }
-
-        /* CONTAINER */
 
         .container {
             width: 100%;
@@ -159,9 +154,8 @@
             right: 25px;
             font-size: 38px;
             color: var(--pink-dark);
+            pointer-events: none;
         }
-
-        /* CABEÇALHO */
 
         .header {
             display: flex;
@@ -198,8 +192,6 @@
             letter-spacing: 5px;
         }
 
-        /* BOTÕES */
-
         button {
             border: none;
             border-radius: 12px;
@@ -218,15 +210,21 @@
             box-shadow: 0 4px 0 #ad6381;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background: #d58ba8;
             box-shadow: 0 4px 0 #a85d7b;
             transform: translateY(-2px);
         }
 
-        button:active {
+        button:active:not(:disabled) {
             transform: translateY(2px);
             box-shadow: none;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .btn-abrir-tv {
@@ -234,7 +232,7 @@
             box-shadow: 0 4px 0 #8e6b8a;
         }
 
-        .btn-abrir-tv:hover {
+        .btn-abrir-tv:hover:not(:disabled) {
             background: var(--pink-dark);
             box-shadow: 0 4px 0 #ad6381;
         }
@@ -244,8 +242,6 @@
             background: var(--pink-dark);
             box-shadow: 0 4px 0 #ad6381;
         }
-
-        /* CONSULTÓRIO */
 
         .consultorio-input {
             display: flex;
@@ -288,8 +284,6 @@
             font-size: 12px;
         }
 
-        /* TÍTULOS */
-
         .section-heading {
             display: flex;
             align-items: center;
@@ -313,8 +307,6 @@
             font-size: 21px;
         }
 
-        /* LISTA DE PACIENTES */
-
         #triagens {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -322,6 +314,7 @@
         }
 
         #triagens > p {
+            grid-column: 1 / -1;
             padding: 20px;
             background: #fff3f7;
             border: 1px dashed var(--pink-medium);
@@ -375,8 +368,6 @@
             font-weight: 900;
         }
 
-        /* CLASSIFICAÇÃO DE RISCO */
-
         .card p span.vermelho {
             background: #f8dadd;
             color: #a52e40;
@@ -392,15 +383,11 @@
             color: #3e7547;
         }
 
-        /* DIVISÓRIA */
-
         hr {
             margin: 35px 0;
             border: none;
             border-top: 1px dashed var(--pink-medium);
         }
-
-        /* CONSULTA */
 
         .consultation-section {
             padding: 25px;
@@ -458,6 +445,7 @@
             background: #f9eaf0;
             color: var(--wine);
             font-weight: 700;
+            cursor: default;
         }
 
         textarea {
@@ -481,27 +469,27 @@
             letter-spacing: .5px;
         }
 
-        #btnSalvar:hover {
+        #btnSalvar:hover:not(:disabled) {
             background: linear-gradient(135deg, #c87998, #a95f80);
             box-shadow: 0 5px 0 #8f4e6c;
         }
 
-        #btnSalvar:disabled {
-            opacity: .6;
-            cursor: wait;
-            transform: none;
-        }
-
-        /* MENSAGEM */
-
         .mensagem {
+            min-height: 20px;
             margin-top: 15px;
             color: #66866b;
             font-size: 13px;
             font-weight: 800;
+            overflow-wrap: anywhere;
         }
 
-        /* RODAPÉ */
+        .mensagem.erro {
+            color: #b44461;
+        }
+
+        .mensagem.sucesso {
+            color: #66866b;
+        }
 
         .decoracao-final {
             margin-top: 30px;
@@ -514,8 +502,6 @@
             font-size: 12px;
             font-weight: 800;
         }
-
-        /* RESPONSIVIDADE */
 
         @media (max-width: 600px) {
             body {
@@ -609,10 +595,11 @@
                 id="consultorio-num"
                 value="01"
                 maxlength="4"
+                inputmode="numeric"
                 aria-describedby="ajuda-consultorio">
 
             <span id="ajuda-consultorio">
-                Este número será exibido na TV ao chamar o paciente. ♡
+                Este número será enviado junto com a consulta. ♡
             </span>
 
         </div>
@@ -623,7 +610,7 @@
             <span>♡</span>
         </div>
 
-        <div id="triagens">
+        <div id="triagens" aria-live="polite">
             <p>Carregando pacientes...</p>
         </div>
 
@@ -634,24 +621,29 @@
             <h3>🩺 Consulta médica</h3>
 
             <label for="paciente">Paciente:</label>
-            <input id="paciente" placeholder="Selecione um paciente" readonly>
+            <input
+                id="paciente"
+                placeholder="Selecione um paciente"
+                readonly>
 
             <label for="diagnostico">Diagnóstico:</label>
-            <input id="diagnostico" placeholder="Diagnóstico">
+            <input
+                id="diagnostico"
+                placeholder="Diagnóstico">
 
             <label for="medicacao">Medicação:</label>
             <select id="medicacao">
-                <option value="">Selecione a medicação</option>
+                <option value="">Carregando medicações...</option>
             </select>
 
             <label for="obs">Observações:</label>
             <textarea id="obs" placeholder="Observações"></textarea>
 
-            <button type="button" id="btnSalvar" onclick="salvar()">
+            <button type="button" id="btnSalvar">
                 🎀 Salvar consulta ♡
             </button>
 
-            <p id="mensagem" class="mensagem" role="status"></p>
+            <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
         </div>
 
@@ -663,69 +655,151 @@
 
     <script>
         let triagensCarregadas = [];
+        let pacienteSelecionado = null;
+        let salvandoConsulta = false;
+
+        const divTriagens = document.getElementById("triagens");
+        const campoPaciente = document.getElementById("paciente");
+        const campoDiagnostico = document.getElementById("diagnostico");
+        const campoMedicacao = document.getElementById("medicacao");
+        const campoObs = document.getElementById("obs");
+        const campoConsultorio = document.getElementById("consultorio-num");
+        const botaoSalvar = document.getElementById("btnSalvar");
+        const mensagem = document.getElementById("mensagem");
+
+        async function lerResposta(resposta) {
+            const texto = await resposta.text();
+
+            if (!texto) {
+                return {};
+            }
+
+            try {
+                return JSON.parse(texto);
+            } catch {
+                throw new Error("O servidor retornou uma resposta inválida.");
+            }
+        }
+
+        function mostrarMensagem(texto, tipo = "") {
+            mensagem.textContent = texto;
+            mensagem.className = "mensagem";
+
+            if (tipo) {
+                mensagem.classList.add(tipo);
+            }
+        }
+
+        function obterLista(data, propriedades) {
+            if (Array.isArray(data)) {
+                return data;
+            }
+
+            if (data && typeof data === "object") {
+                for (const propriedade of propriedades) {
+                    if (Array.isArray(data[propriedade])) {
+                        return data[propriedade];
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        function criarParagrafo(texto, valor) {
+            const p = document.createElement("p");
+            p.textContent = texto + (valor || "Não informado");
+            return p;
+        }
+
+        function normalizarRisco(risco) {
+            return String(risco || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim()
+                .toLowerCase();
+        }
 
         async function carregar() {
-            const div = document.getElementById("triagens");
-            div.textContent = "Carregando pacientes...";
+            divTriagens.textContent = "Carregando pacientes...";
 
             try {
                 const resposta = await fetch("/triagens");
+                const data = await lerResposta(resposta);
 
                 if (!resposta.ok) {
-                    throw new Error("Não foi possível buscar as triagens.");
+                    throw new Error(
+                        data.erro ||
+                        data.error ||
+                        "Não foi possível buscar as triagens."
+                    );
                 }
 
-                const data = await resposta.json();
+                const lista = obterLista(data, ["triagens", "pacientes"]);
 
-                if (!Array.isArray(data)) {
+                if (!lista) {
                     throw new Error("A lista de triagens está em formato inválido.");
                 }
 
-                triagensCarregadas = data;
-                div.replaceChildren();
+                triagensCarregadas = lista;
+                divTriagens.replaceChildren();
 
-                if (data.length === 0) {
-                    div.textContent = "Nenhum paciente aguardando atendimento médico. ♡";
+                if (lista.length === 0) {
+                    const vazio = document.createElement("p");
+                    vazio.textContent =
+                        "Nenhum paciente aguardando atendimento médico. ♡";
+                    divTriagens.appendChild(vazio);
                     return;
                 }
 
-                data.forEach((t, index) => {
+                lista.forEach((t, index) => {
                     const card = document.createElement("div");
                     card.className = "card";
 
                     const nome = document.createElement("h3");
                     nome.textContent = t.nome || "Paciente sem nome";
 
-                    const sintoma = document.createElement("p");
-                    sintoma.textContent =
-                        "Sintoma: " + (t.sintoma || "Não informado");
+                    const sintoma = criarParagrafo(
+                        "Sintoma: ",
+                        t.sintoma
+                    );
 
-                    const temperatura = document.createElement("p");
-                    temperatura.textContent =
-                        "Temperatura: " +
-                        (t.temperatura ?? "Não informada") +
-                        (t.temperatura != null && t.temperatura !== "" ? "°C" : "");
+                    const temperatura = criarParagrafo(
+                        "Temperatura: ",
+                        t.temperatura !== undefined &&
+                        t.temperatura !== null &&
+                        t.temperatura !== ""
+                            ? t.temperatura + "°C"
+                            : "Não informada"
+                    );
 
                     const risco = document.createElement("p");
                     const etiquetaRisco = document.createElement("span");
-                    etiquetaRisco.className = String(t.risco || "não informado")
-                        .toLowerCase();
-                    etiquetaRisco.textContent = t.risco || "Não informado";
+                    const riscoTexto = t.risco || "Não informado";
+
+                    etiquetaRisco.className = normalizarRisco(riscoTexto);
+                    etiquetaRisco.textContent = riscoTexto;
+
                     risco.append("Classificação: ", etiquetaRisco);
 
-                    const alergia = document.createElement("p");
-                    alergia.textContent =
-                        "Alergia: " + (t.alergia || "Nenhuma informada");
+                    const alergia = criarParagrafo(
+                        "Alergia: ",
+                        t.alergia || "Nenhuma informada"
+                    );
 
-                    const observacao = document.createElement("p");
-                    observacao.textContent =
-                        "Observação: " + (t.observacao || "Nenhuma");
+                    const observacao = criarParagrafo(
+                        "Observação: ",
+                        t.observacao || "Nenhuma"
+                    );
 
                     const botao = document.createElement("button");
                     botao.type = "button";
                     botao.className = "btn-tv";
                     botao.textContent = "♡ Atender";
-                    botao.addEventListener("click", () => selecionar(index));
+
+                    botao.addEventListener("click", function() {
+                        selecionar(index);
+                    });
 
                     card.append(
                         nome,
@@ -737,106 +811,159 @@
                         botao
                     );
 
-                    div.appendChild(card);
+                    divTriagens.appendChild(card);
                 });
 
             } catch (erro) {
                 console.error("Erro ao carregar triagens:", erro);
-                div.textContent =
-                    "Erro ao carregar os pacientes. Verifique se o servidor está funcionando.";
+
+                divTriagens.replaceChildren();
+
+                const erroTexto = document.createElement("p");
+                erroTexto.textContent =
+                    erro.message || "Erro ao carregar os pacientes.";
+
+                divTriagens.appendChild(erroTexto);
             }
         }
 
         function selecionar(index) {
-            const t = triagensCarregadas[index];
+            const paciente = triagensCarregadas[index];
 
-            if (!t) {
-                alert("Não foi possível encontrar esse paciente.");
+            if (!paciente) {
+                mostrarMensagem(
+                    "Não foi possível encontrar esse paciente.",
+                    "erro"
+                );
                 return;
             }
 
-            document.getElementById("paciente").value = t.nome || "";
-            document.getElementById("obs").value = t.observacao || "";
-            document.getElementById("mensagem").textContent = "";
+            pacienteSelecionado = paciente;
 
-            if (t.alergia && t.alergia.toLowerCase() !== "nenhuma") {
-                alert("Atenção! Alergia informada: " + t.alergia);
+            campoPaciente.value = paciente.nome || "";
+            campoObs.value = paciente.observacao || "";
+
+            mostrarMensagem("");
+
+            if (
+                paciente.alergia &&
+                normalizarRisco(paciente.alergia) !== "nenhuma"
+            ) {
+                alert("Atenção! Alergia informada: " + paciente.alergia);
             }
 
-            document.getElementById("diagnostico").focus();
+            campoDiagnostico.focus();
         }
 
         async function carregarMedicacoes() {
-            const select = document.getElementById("medicacao");
+            campoMedicacao.replaceChildren();
+
+            const carregando = document.createElement("option");
+            carregando.value = "";
+            carregando.textContent = "Carregando medicações...";
+            campoMedicacao.appendChild(carregando);
 
             try {
                 const resposta = await fetch("/lista-medicacoes");
+                const data = await lerResposta(resposta);
 
                 if (!resposta.ok) {
-                    throw new Error("Não foi possível buscar as medicações.");
+                    throw new Error(
+                        data.erro ||
+                        data.error ||
+                        "Não foi possível buscar as medicações."
+                    );
                 }
 
-                const data = await resposta.json();
+                const lista = obterLista(data, ["medicacoes", "estoque"]);
 
-                if (!Array.isArray(data)) {
+                if (!lista) {
                     throw new Error("A lista de medicações está inválida.");
                 }
 
-                select.replaceChildren();
+                campoMedicacao.replaceChildren();
 
                 const primeiraOpcao = document.createElement("option");
                 primeiraOpcao.value = "";
                 primeiraOpcao.textContent = "Selecione a medicação";
-                select.appendChild(primeiraOpcao);
+                campoMedicacao.appendChild(primeiraOpcao);
 
-                data.forEach(med => {
+                lista.forEach(med => {
+                    const nome = typeof med === "string"
+                        ? med
+                        : med.nome || med.medicamento || med.name;
+
+                    if (!nome) {
+                        return;
+                    }
+
                     const option = document.createElement("option");
-                    option.value = med;
-                    option.textContent = med;
-                    select.appendChild(option);
+                    option.value = nome;
+                    option.textContent = nome;
+
+                    campoMedicacao.appendChild(option);
                 });
+
+                if (campoMedicacao.options.length === 1) {
+                    primeiraOpcao.textContent =
+                        "Nenhuma medicação cadastrada";
+                }
 
             } catch (erro) {
                 console.error("Erro ao carregar medicações:", erro);
 
-                select.replaceChildren();
+                campoMedicacao.replaceChildren();
 
                 const option = document.createElement("option");
                 option.value = "";
                 option.textContent = "Erro ao carregar medicações";
-                select.appendChild(option);
+
+                campoMedicacao.appendChild(option);
             }
         }
 
         async function salvar() {
-            const paciente = document.getElementById("paciente").value.trim();
-            const diagnostico = document.getElementById("diagnostico").value.trim();
-            const medicacao = document.getElementById("medicacao").value;
-            const obs = document.getElementById("obs").value.trim();
-            const mensagem = document.getElementById("mensagem");
-            const botao = document.getElementById("btnSalvar");
+            if (salvandoConsulta) {
+                return;
+            }
 
-            mensagem.textContent = "";
+            const paciente = campoPaciente.value.trim();
+            const diagnostico = campoDiagnostico.value.trim();
+            const medicacao = campoMedicacao.value;
+            const obs = campoObs.value.trim();
+            const consultorio = campoConsultorio.value.trim();
 
-            if (!paciente) {
-                alert("Selecione um paciente clicando em Atender.");
+            mostrarMensagem("");
+
+            if (!paciente || !pacienteSelecionado) {
+                mostrarMensagem(
+                    "Selecione um paciente na lista antes de salvar.",
+                    "erro"
+                );
                 return;
             }
 
             if (!diagnostico) {
-                alert("Informe o diagnóstico.");
-                document.getElementById("diagnostico").focus();
+                mostrarMensagem("Informe o diagnóstico.", "erro");
+                campoDiagnostico.focus();
                 return;
             }
 
             if (!medicacao) {
-                alert("Selecione uma medicação.");
-                document.getElementById("medicacao").focus();
+                mostrarMensagem("Selecione uma medicação.", "erro");
+                campoMedicacao.focus();
                 return;
             }
 
-            botao.disabled = true;
-            botao.textContent = "Salvando...";
+            if (!consultorio) {
+                mostrarMensagem("Informe o número do consultório.", "erro");
+                campoConsultorio.focus();
+                return;
+            }
+
+            salvandoConsulta = true;
+            botaoSalvar.disabled = true;
+            botaoSalvar.textContent = "Salvando consulta...";
 
             try {
                 const resposta = await fetch("/consulta", {
@@ -845,41 +972,55 @@
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        paciente,
-                        diagnostico,
-                        medicacao,
-                        obs
+                        paciente: paciente,
+                        diagnostico: diagnostico,
+                        medicacao: medicacao,
+                        obs: obs,
+                        consultorio: consultorio
                     })
                 });
 
-                const resultado = await resposta.json();
+                const resultado = await lerResposta(resposta);
 
                 if (!resposta.ok) {
                     throw new Error(
-                        resultado.erro || resultado.mensagem ||
+                        resultado.erro ||
+                        resultado.error ||
+                        resultado.mensagem ||
                         "Não foi possível salvar a consulta."
                     );
                 }
 
-                mensagem.textContent =
-                    resultado.mensagem || "Consulta salva com sucesso! ♡";
+                mostrarMensagem(
+                    resultado.mensagem || "Consulta salva com sucesso! ♡",
+                    "sucesso"
+                );
 
-                document.getElementById("paciente").value = "";
-                document.getElementById("diagnostico").value = "";
-                document.getElementById("medicacao").value = "";
-                document.getElementById("obs").value = "";
+                campoPaciente.value = "";
+                campoDiagnostico.value = "";
+                campoMedicacao.value = "";
+                campoObs.value = "";
+
+                pacienteSelecionado = null;
 
                 await carregar();
 
             } catch (erro) {
                 console.error("Erro ao salvar consulta:", erro);
-                mensagem.textContent =
-                    erro.message || "Erro ao salvar a consulta.";
+
+                mostrarMensagem(
+                    erro.message || "Erro ao salvar a consulta.",
+                    "erro"
+                );
+
             } finally {
-                botao.disabled = false;
-                botao.textContent = "🎀 Salvar consulta ♡";
+                salvandoConsulta = false;
+                botaoSalvar.disabled = false;
+                botaoSalvar.textContent = "🎀 Salvar consulta ♡";
             }
         }
+
+        botaoSalvar.addEventListener("click", salvar);
 
         carregar();
         carregarMedicacoes();

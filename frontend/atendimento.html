@@ -11,7 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -24,10 +23,8 @@
             --pink: #f4b5ce;
             --pink-medium: #e88caf;
             --pink-dark: #d45f91;
-
             --wine: #91435f;
             --text: #795064;
-
             --white: #ffffff;
             --cream: #fffafc;
             --border: #edc3d4;
@@ -39,26 +36,18 @@
             display: flex;
             justify-content: center;
             align-items: center;
-
             padding: 55px 20px;
-
             font-family: 'DM Sans', sans-serif;
             color: var(--text);
-
             background-color: var(--pink-bg);
-
             background-image:
                 radial-gradient(#ffffff 1.5px, transparent 1.5px),
                 radial-gradient(#e8a9c0 1px, transparent 1px);
-
             background-size: 32px 32px, 55px 55px;
             background-position: 0 0, 15px 20px;
-
             overflow-x: hidden;
             position: relative;
         }
-
-        /* BRILHOS FLUTUANTES */
 
         .sparkle {
             position: fixed;
@@ -114,15 +103,12 @@
             }
         }
 
-        /* DECORAÇÃO SUPERIOR */
-
         .top-decoration {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 9px;
-
             background: linear-gradient(
                 90deg,
                 #d45f91,
@@ -131,10 +117,8 @@
                 #e88caf,
                 #d45f91
             );
-
             background-size: 200% 100%;
             animation: gradientMove 5s linear infinite;
-
             z-index: 10;
         }
 
@@ -144,38 +128,27 @@
             }
         }
 
-        /* CARD PRINCIPAL */
-
         .container {
             width: 100%;
             max-width: 510px;
-
             padding: 43px 40px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #fffafd,
-                    #fff0f5,
-                    #fffafd
-                );
-
+            background: linear-gradient(
+                145deg,
+                #fffafd,
+                #fff0f5,
+                #fffafd
+            );
             border: 3px solid white;
             outline: 2px dashed var(--pink-medium);
             outline-offset: -11px;
-
             border-radius: 27px;
-
             box-shadow:
                 0 15px 40px rgba(164, 76, 111, .17),
                 0 0 0 8px rgba(255,255,255,.35),
                 0 0 35px rgba(225, 139, 175, .2);
-
             position: relative;
             z-index: 2;
-
             text-align: center;
-
             animation: cardAppear .8s cubic-bezier(.2,.8,.2,1);
         }
 
@@ -194,69 +167,50 @@
         .container::before {
             content: "✧ ୨୧ ✧";
             display: block;
-
             color: var(--pink-dark);
             font-size: 20px;
             letter-spacing: 8px;
-
             margin-bottom: 12px;
         }
 
         .container::after {
             content: "♡  ✧  ♡  ✧  ♡";
-
             display: block;
-
             color: var(--pink-medium);
             font-size: 16px;
             letter-spacing: 7px;
-
             margin-top: 25px;
         }
 
-        /* CABEÇALHO */
-
         .brand {
             display: inline-block;
-
             padding: 7px 17px;
             margin-bottom: 19px;
-
             background: white;
             border: 1px solid var(--border);
             border-radius: 30px;
-
             color: var(--pink-dark);
-
             font-family: 'Quicksand', sans-serif;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 2px;
-
             box-shadow: 0 3px 10px rgba(200, 110, 145, .1);
         }
 
         .main-icon {
             width: 78px;
             height: 78px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             margin: 0 auto 17px;
-
             background: linear-gradient(145deg, #ffe5ef, #f6c1d5);
-
             border: 3px solid white;
             border-radius: 25px;
-
             box-shadow:
                 0 6px 15px rgba(201, 103, 143, .18),
                 inset 0 0 0 1px #edacc4;
-
             font-size: 35px;
-
             animation: iconFloat 3s ease-in-out infinite;
         }
 
@@ -272,55 +226,41 @@
 
         h2 {
             font-family: 'Playfair Display', serif;
-
             color: var(--wine);
             font-size: 38px;
             font-weight: 700;
-
             margin-bottom: 9px;
-
             text-shadow: 2px 2px 0 #f7d5e2;
         }
 
         .subtitle {
             color: #a16d83;
-
             font-family: 'Quicksand', sans-serif;
             font-size: 12px;
             font-weight: 700;
-
             line-height: 1.8;
             letter-spacing: .7px;
-
             margin-bottom: 23px;
         }
 
         .welcome {
             display: inline-block;
-
             padding: 10px 19px;
             margin-bottom: 28px;
-
             background: #fff;
             border: 1px dashed var(--pink-medium);
             border-radius: 20px;
-
             color: var(--pink-dark);
-
             font-family: 'Quicksand', sans-serif;
             font-size: 11px;
             font-weight: 700;
-
             box-shadow: 0 4px 12px rgba(200, 110, 145, .09);
         }
-
-        /* FORMULÁRIO */
 
         form {
             display: flex;
             flex-direction: column;
             gap: 17px;
-
             text-align: left;
         }
 
@@ -332,9 +272,7 @@
 
         label {
             padding-left: 4px;
-
             color: var(--wine);
-
             font-family: 'Quicksand', sans-serif;
             font-size: 12px;
             font-weight: 700;
@@ -343,22 +281,15 @@
         input,
         select {
             width: 100%;
-
             padding: 16px 17px;
-
             border: 1.5px solid #ebc0d1;
             border-radius: 13px;
-
             background: #fff7fa;
-
             color: var(--text);
-
             font-family: 'DM Sans', sans-serif;
             font-size: 13px;
             font-weight: 600;
-
             outline: none;
-
             transition: .3s;
         }
 
@@ -375,13 +306,10 @@
         input:focus,
         select:focus {
             background: white;
-
             border-color: var(--pink-dark);
-
             box-shadow:
                 0 0 0 4px rgba(212, 95, 145, .12),
                 0 5px 15px rgba(212, 95, 145, .08);
-
             transform: translateY(-2px);
         }
 
@@ -389,36 +317,25 @@
             cursor: pointer;
         }
 
-        /* ARQUIVO */
-
         input[type="file"] {
             padding: 12px;
-
             background: #fff1f6;
-
             border: 1.5px dashed var(--pink-medium);
-
             color: var(--wine);
             font-size: 11px;
-
             cursor: pointer;
         }
 
         input[type="file"]::file-selector-button {
             padding: 10px 14px;
-
             margin-right: 10px;
-
             border: none;
             border-radius: 9px;
-
             background: var(--pink-dark);
             color: white;
-
             font-family: 'DM Sans', sans-serif;
             font-size: 11px;
             font-weight: 700;
-
             cursor: pointer;
             transition: .2s;
         }
@@ -427,49 +344,28 @@
             background: var(--wine);
         }
 
-        /* BOTÃO */
-
         button {
             width: 100%;
-
             margin-top: 7px;
             padding: 16px;
-
             border: 2px solid #c95786;
             border-radius: 14px;
-
-            background: linear-gradient(
-                135deg,
-                #e88caf,
-                #d45f91
-            );
-
+            background: linear-gradient(135deg, #e88caf, #d45f91);
             color: white;
-
             font-family: 'Quicksand', sans-serif;
             font-size: 13px;
             font-weight: 700;
-
             letter-spacing: 1px;
-
             cursor: pointer;
-
             box-shadow:
                 0 5px 0 #ae4b76,
                 0 9px 18px rgba(195, 83, 131, .16);
-
             transition: .25s;
         }
 
         button:hover {
             transform: translateY(-4px);
-
-            background: linear-gradient(
-                135deg,
-                #d45f91,
-                #a94b75
-            );
-
+            background: linear-gradient(135deg, #d45f91, #a94b75);
             box-shadow:
                 0 8px 0 #873d60,
                 0 12px 22px rgba(195, 83, 131, .22);
@@ -480,35 +376,38 @@
             box-shadow: 0 2px 0 #873d60;
         }
 
-        /* MENSAGEM */
+        button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
 
         #mensagem {
             min-height: 20px;
-
             margin-top: 20px;
-
             color: var(--wine);
-
             font-size: 12px;
             font-weight: 700;
-
             line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
-        /* RODAPÉ */
+        #mensagem.erro {
+            color: #b44461;
+        }
+
+        #mensagem.sucesso {
+            color: #52805d;
+        }
 
         .footer {
             margin-top: 25px;
             padding-top: 20px;
-
             border-top: 1px dashed var(--pink-medium);
-
             color: #a16d83;
-
             font-family: 'Quicksand', sans-serif;
             font-size: 11px;
             font-weight: 700;
-
             line-height: 1.9;
         }
 
@@ -516,17 +415,12 @@
             color: var(--pink-dark);
         }
 
-        /* SELEÇÃO */
-
         ::selection {
             background: var(--pink-medium);
             color: white;
         }
 
-        /* RESPONSIVIDADE */
-
         @media (max-width: 500px) {
-
             body {
                 padding: 40px 14px;
             }
@@ -559,7 +453,6 @@
                 transition-duration: .01ms !important;
             }
         }
-
     </style>
 </head>
 
@@ -598,157 +491,269 @@
         <form id="formAtendimento">
 
             <div class="form-group">
-
                 <label for="nome">♡ Nome completo</label>
-
                 <input
                     type="text"
                     id="nome"
+                    name="nome"
                     placeholder="Digite o nome completo"
+                    maxlength="120"
+                    autocomplete="name"
                     required
                 >
-
             </div>
 
             <div class="form-group">
-
                 <label for="cpf">♡ CPF</label>
-
                 <input
                     type="text"
                     id="cpf"
+                    name="cpf"
                     placeholder="Digite o CPF"
+                    maxlength="14"
+                    inputmode="numeric"
+                    autocomplete="off"
                     required
                 >
-
             </div>
 
             <div class="form-group">
-
                 <label for="tipo">♡ Tipo de atendimento</label>
-
-                <select id="tipo" required>
-
+                <select id="tipo" name="tipo" required>
                     <option value="">Selecione uma opção</option>
-
                     <option value="Convenio">Convênio</option>
-
                     <option value="Particular">Particular</option>
-
                 </select>
-
             </div>
 
             <div class="form-group">
-
                 <label for="foto">♡ Foto do paciente (opcional)</label>
-
                 <input
                     type="file"
                     id="foto"
-                    accept="image/*"
+                    name="foto"
+                    accept="image/jpeg,image/png,image/webp"
                 >
-
+                <small style="color:#a16d83;font-size:10px;">
+                    Formatos permitidos: JPG, PNG e WEBP. Máximo de 5 MB.
+                </small>
             </div>
 
-            <button type="submit">
+            <button type="submit" id="btnCadastrar">
                 ✧ CADASTRAR PACIENTE ♡
             </button>
 
         </form>
 
-        <p id="mensagem"></p>
+        <p id="mensagem" role="status" aria-live="polite"></p>
 
         <div class="footer">
-
             <span>♡ Hospital Sabri ♡</span>
-
             <br>
-
             Cuidando de você com carinho!
-
             <br>
-
             ✧ Made with love ✧
-
         </div>
 
     </div>
 
     <script>
-
         const form = document.getElementById("formAtendimento");
-
         const mensagem = document.getElementById("mensagem");
+        const botao = document.getElementById("btnCadastrar");
 
-        form.addEventListener("submit", async function(event) {
+        const cpfInput = document.getElementById("cpf");
+        const fotoInput = document.getElementById("foto");
 
-            event.preventDefault();
+        let enviando = false;
 
-            const nome = document.getElementById("nome").value.trim();
+        function mostrarMensagem(texto, tipo = "") {
+            mensagem.textContent = texto;
+            mensagem.className = tipo;
+        }
 
-            const cpf = document.getElementById("cpf").value.trim();
+        function formatarCPF(valor) {
+            let cpf = valor.replace(/\D/g, "").slice(0, 11);
 
-            const tipo = document.getElementById("tipo").value;
+            cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+            cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+            cpf = cpf.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 
-            if (!nome || !cpf || !tipo) {
+            return cpf;
+        }
 
-                mensagem.textContent = "Preencha todos os campos obrigatórios.";
+        function validarCPF(valor) {
+            const cpf = valor.replace(/\D/g, "");
 
-                return;
-
+            if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) {
+                return false;
             }
 
+            let soma = 0;
+
+            for (let i = 0; i < 9; i++) {
+                soma += Number(cpf[i]) * (10 - i);
+            }
+
+            let digito1 = (soma * 10) % 11;
+
+            if (digito1 === 10) {
+                digito1 = 0;
+            }
+
+            if (digito1 !== Number(cpf[9])) {
+                return false;
+            }
+
+            soma = 0;
+
+            for (let i = 0; i < 10; i++) {
+                soma += Number(cpf[i]) * (11 - i);
+            }
+
+            let digito2 = (soma * 10) % 11;
+
+            if (digito2 === 10) {
+                digito2 = 0;
+            }
+
+            return digito2 === Number(cpf[10]);
+        }
+
+        cpfInput.addEventListener("input", function() {
+            this.value = formatarCPF(this.value);
+        });
+
+        fotoInput.addEventListener("change", function() {
+            const arquivo = this.files[0];
+
+            if (!arquivo) {
+                return;
+            }
+
+            const tiposPermitidos = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!tiposPermitidos.includes(arquivo.type)) {
+                mostrarMensagem("Selecione uma imagem JPG, PNG ou WEBP.", "erro");
+                this.value = "";
+                return;
+            }
+
+            if (arquivo.size > 5 * 1024 * 1024) {
+                mostrarMensagem("A imagem deve ter no máximo 5 MB.", "erro");
+                this.value = "";
+                return;
+            }
+
+            mostrarMensagem("Imagem selecionada com sucesso! ♡", "sucesso");
+        });
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            if (enviando) {
+                return;
+            }
+
+            const nome = document.getElementById("nome").value.trim();
+            const cpf = cpfInput.value.trim();
+            const tipo = document.getElementById("tipo").value;
+            const arquivo = fotoInput.files[0];
+
+            if (!nome || !cpf || !tipo) {
+                mostrarMensagem("Preencha todos os campos obrigatórios.", "erro");
+                return;
+            }
+
+            if (nome.length < 3) {
+                mostrarMensagem("Digite o nome completo do paciente.", "erro");
+                return;
+            }
+
+            if (!validarCPF(cpf)) {
+                mostrarMensagem("CPF inválido. Confira os números digitados.", "erro");
+                cpfInput.focus();
+                return;
+            }
+
+            if (arquivo) {
+                const tiposPermitidos = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!tiposPermitidos.includes(arquivo.type) ||
+                    arquivo.size > 5 * 1024 * 1024) {
+                    mostrarMensagem("A foto selecionada não é válida.", "erro");
+                    return;
+                }
+            }
+
+            enviando = true;
+            botao.disabled = true;
+            botao.textContent = "CADASTRANDO... ♡";
+
+            mostrarMensagem("Enviando cadastro... aguarde ♡");
+
             try {
+                const dados = new FormData();
 
-                mensagem.textContent = "Cadastrando paciente... ♡";
+                dados.append("nome", nome);
+                dados.append("cpf", cpf.replace(/\D/g, ""));
+                dados.append("tipo", tipo);
 
-                const resposta = await fetch("/atendimento", {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-
-                        nome: nome,
-
-                        cpf: cpf,
-
-                        tipo: tipo
-
-                    })
-
-                });
-
-                const dados = await resposta.json();
-
-                if (!resposta.ok) {
-
-                    throw new Error(
-                        dados.erro || dados.error || "Erro ao cadastrar paciente."
-                    );
-
+                if (arquivo) {
+                    dados.append("foto", arquivo);
                 }
 
-                mensagem.textContent =
-                    dados.mensagem || "Paciente enviado para triagem! ♡";
+                const resposta = await fetch("/atendimento", {
+                    method: "POST",
+                    body: dados
+                });
+
+                let resultado = {};
+
+                try {
+                    resultado = await resposta.json();
+                } catch {
+                    throw new Error("O servidor retornou uma resposta inválida.");
+                }
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        resultado.erro ||
+                        resultado.error ||
+                        resultado.mensagem ||
+                        "Erro ao cadastrar paciente."
+                    );
+                }
+
+                mostrarMensagem(
+                    resultado.mensagem || "Paciente cadastrado com sucesso e enviado para triagem! ♡",
+                    "sucesso"
+                );
 
                 form.reset();
 
             } catch (erro) {
-
                 console.error("Erro no atendimento:", erro);
 
-                mensagem.textContent =
-                    "Não foi possível cadastrar. Verifique se o servidor está funcionando.";
+                mostrarMensagem(
+                    erro.message || "Não foi possível cadastrar o paciente. Verifique o servidor.",
+                    "erro"
+                );
 
+            } finally {
+                enviando = false;
+                botao.disabled = false;
+                botao.textContent = "✧ CADASTRAR PACIENTE ♡";
             }
-
         });
-
     </script>
 
 </body>
